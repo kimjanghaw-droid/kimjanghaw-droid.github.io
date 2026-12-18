@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>살림메모 상품 링크 | 번호로 찾기</title>
+<meta name="description" content="살림메모(@sallim_memo)에서 소개한 살림·생활꿀템을 번호나 상품 이름으로 빠르게 찾아보세요.">
+<meta name="theme-color" content="#FAF6ED">
+<meta property="og:type" content="website">
+<meta property="og:title" content="살림메모 상품 링크 | 번호로 찾기">
+<meta property="og:description" content="직접 써보고 괜찮았던 살림·생활꿀템 기록장. 스레드에서 본 번호나 상품 이름으로 찾아보세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  --cream:#FAF6ED;
+  --paper:#FFFDF8;
+  --ink:#1C2B24;
+  --muted:#5F6F66;
+  --faint:#85948B;
+  --line:#E7DFCE;
+  --green:#1F513D;
+  --green-deep:#153B2C;
+  --sage:#E6EFE5;
+  --coral:#DE6446;
+  --coral-soft:#FBE9E2;
+  --mark:#FFE08A;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(31,81,61,.09);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button,input{font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+/* ── 상단 헤더 ─────────────────────────── */
+.hero{
+  background:
+    radial-gradient(820px 360px at 88% -12%, #DCEADC 0%, rgba(220,234,220,0) 62%),
+    radial-gradient(620px 300px at -12% 112%, #FBEDE4 0%, rgba(251,237,228,0) 62%),
+    linear-gradient(180deg,#FBF8F0 0%, #F6F1E4 100%);
+  border-bottom:1px solid var(--line);
+  padding-top:calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-bottom:26px;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{
+  width:34px;height:34px;border-radius:11px;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-size:17px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 3px 8px rgba(31,81,61,.22);flex:none;
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--green-deep);white-space:nowrap}
+.brand-name .handle{font-size:12.5px;font-weight:600;color:#63766B;letter-spacing:0;margin-left:1px}
+.threads-link{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  font-size:13px;font-weight:700;color:var(--green);text-decoration:none;
+  background:rgba(255,255,255,.72);border:1px solid rgba(31,81,61,.22);
+  border-radius:999px;padding:8px 12px;min-height:38px;
+  transition:background .15s,border-color .15s;
+}
+.threads-link:hover,.threads-link:focus-visible{background:#fff;border-color:var(--green)}
+.hero h1{
+  margin:24px 0 8px;font-size:clamp(30px,7.6vw,44px);line-height:1.17;
+  font-weight:850;letter-spacing:-.035em;color:var(--green-deep);
+}
+.hero h1 .accent{
+  background:linear-gradient(transparent 62%, #F6D9CC 62%);
+  padding:0 2px;
+}
+.tagline{margin:0;font-size:15.5px;font-weight:650;color:#33493F}
+.hint{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.hint strong{color:var(--green-deep);font-weight:800}
+
+.searchbox{
+  margin-top:18px;display:flex;align-items:center;gap:4px;
+  height:56px;padding:0 8px 0 14px;background:#fff;
+  border:1.5px solid #C8D8CC;border-radius:16px;
+  box-shadow:0 8px 20px rgba(31,81,61,.08);
+  transition:border-color .15s, box-shadow .15s;
+}
+.searchbox:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,81,61,.12)}
+.searchbox .ico{flex:none;width:21px;height:21px;color:#6B8075;display:block}
+#q{
+  flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;
+  font-size:17px;font-weight:650;color:var(--ink);padding:0 6px;
+  -webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:#8A998F;font-weight:500}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#clear{
+  flex:none;width:38px;height:38px;border:0;border-radius:50%;
+  background:#F0ECE1;color:#4C6055;font-size:20px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;
+}
+#clear[hidden]{display:none}
+#clear:hover,#clear:focus-visible{background:#E6E0D0}
+
+/* ── 본문 ─────────────────────────────── */
+main{padding-top:18px;padding-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid #D8CFBE;background:var(--paper);color:#364A40;
+  font-size:14px;font-weight:700;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.tab .cnt{font-size:12px;font-weight:700;opacity:.7}
+.tab[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tab[aria-pressed="true"] .cnt{opacity:.85}
+.tab:focus-visible{outline:3px solid rgba(222,100,70,.4);outline-offset:2px}
+
+.count{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.count strong{color:var(--green-deep);font-weight:800}
+
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+@media (min-width:760px){
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+
+.card{
+  display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;text-decoration:none;color:inherit;
+  box-shadow:0 4px 14px rgba(31,81,61,.05);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.card:hover,.card:focus-visible{
+  border-color:#BCD1C0;box-shadow:var(--shadow);transform:translateY(-1px);
+}
+.card:focus-visible{outline:3px solid rgba(31,81,61,.28);outline-offset:2px}
+.card:active{transform:translateY(0)}
+.card.exact{border-color:var(--coral);box-shadow:0 0 0 3px rgba(222,100,70,.16), var(--shadow)}
+
+.num{
+  width:58px;height:58px;border-radius:16px;flex:none;
+  display:grid;place-items:center;
+  background:var(--sage);border:1px solid #D1E1D3;color:var(--green-deep);
+  font-size:20px;font-weight:850;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.card.exact .num{background:var(--coral);border-color:var(--coral);color:#fff}
+
+.card-body{min-width:0;display:flex;flex-direction:column;gap:5px}
+.badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;
+  padding:3px 8px;border-radius:999px;letter-spacing:.01em;line-height:1.4;
+}
+.badge.coupang{background:#FCEAE5;color:#B23A22}
+.badge.naver{background:#E3F7EB;color:#0B7040}
+.badge.kakao{background:#FFF3C0;color:#654E00}
+.checked{font-size:11.5px;font-weight:600;color:var(--faint)}
+
+.name{display:block;font-size:16.5px;font-weight:800;line-height:1.38;letter-spacing:-.015em;color:var(--ink)}
+.spec{display:block;font-size:12.5px;font-weight:600;color:#7A8A81;margin-top:-2px}
+.note{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px}
+.price{font-size:16px;font-weight:850;letter-spacing:-.01em;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.go{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:12.5px;font-weight:800;color:#fff;background:var(--coral);
+  padding:6px 11px;border-radius:999px;
+}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+
+.empty{
+  margin-top:12px;background:var(--paper);border:1px dashed #CFC5B2;
+  border-radius:var(--radius);padding:32px 20px;text-align:center;
+}
+.empty[hidden]{display:none}
+.empty .mark{
+  width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
+  background:var(--sage);color:var(--green);display:grid;place-items:center;
+}
+.empty .mark svg{width:24px;height:24px}
+.empty h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--green-deep)}
+.empty p{margin:7px auto 0;max-width:420px;font-size:14px;line-height:1.6;color:var(--muted)}
+.empty .empty-link{
+  display:inline-flex;align-items:center;min-height:40px;margin-top:16px;padding:8px 16px;
+  border-radius:999px;border:1px solid var(--green);color:var(--green);
+  font-size:13.5px;font-weight:800;text-decoration:none;background:#fff;
+}
+.empty .empty-link:hover,.empty .empty-link:focus-visible{background:var(--green);color:#fff}
+
+/* ── 푸터 ─────────────────────────────── */
+footer{
+  margin-top:30px;background:#163D2D;color:#DCE9E0;
+  padding:24px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.disclosure{margin:0 0 7px;font-size:12.5px;line-height:1.6;font-weight:600;color:#F2F7F3}
+.fine{margin:13px 0 0;font-size:12px;line-height:1.65;color:#A9C0B3}
+.copy{
+  margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:12px;font-weight:600;color:#C9D9CE;
+}
+.copy a{color:#fff;text-underline-offset:2px}
+.copy a:hover,.copy a:focus-visible{color:#FFE08A}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">살</span>
+        <span class="brand-name">살림메모 <span class="handle">(@sallim_memo)</span></span>
+      </div>
+      <a class="threads-link" href="https://www.threads.net/@sallim_memo" target="_blank" rel="noopener" aria-label="스레드 @sallim_memo 프로필 열기 (새 창)">
+        스레드 프로필 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <h1>번호로 찾는 <span class="accent">살림 꿀템</span></h1>
+    <p class="tagline">직접 써보고 괜찮았던 살림·생활꿀템 기록장</p>
+    <p class="hint">스레드 글에서 본 <strong>번호</strong>나 <strong>상품 이름</strong>을 입력해 보세요.</p>
+
+    <div class="searchbox" role="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.6-3.6"></path>
+      </svg>
+      <label class="sr-only" for="q">번호 또는 상품명 검색</label>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false"
+             placeholder="번호나 상품명 (예: 1, 딸기)" aria-describedby="count">
+      <button id="clear" type="button" hidden aria-label="검색어 지우기">×</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="group" aria-label="플랫폼 필터">
+    <button class="tab" type="button" data-platform="all" aria-pressed="true">전체 <span class="cnt" data-count="all">0</span></button>
+    <button class="tab" type="button" data-platform="coupang" aria-pressed="false">쿠팡 <span class="cnt" data-count="coupang">0</span></button>
+    <button class="tab" type="button" data-platform="naver" aria-pressed="false">네이버 <span class="cnt" data-count="naver">0</span></button>
+    <button class="tab" type="button" data-platform="kakao" aria-pressed="false">카톡선물 <span class="cnt" data-count="kakao">0</span></button>
+  </div>
+
+  <p id="count" class="count" aria-live="polite"></p>
+
+  <section id="list" class="list" aria-label="상품 목록"></section>
+
+  <div id="empty" class="empty" hidden>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.6-3.6"></path>
+      </svg>
+    </div>
+    <h2 id="empty-title">찾으시는 상품이 아직 없어요</h2>
+    <p id="empty-msg">번호를 다시 확인해 보시거나 다른 검색어로 찾아보세요. 12월 20일부터 살림 꿀템 1번이 올라옵니다.</p>
+    <a class="empty-link" href="https://www.threads.net/@sallim_memo" target="_blank" rel="noopener">스레드 @sallim_memo 보기 ↗</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="disclosure">이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+    <p class="disclosure">이 페이지는 카카오 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
+    <p class="fine">12월 20일부터 새 살림 꿀템이 번호와 함께 하나씩 올라옵니다.<br>
+    상품 가격·할인·재고는 시점에 따라 달라질 수 있어요. 구매 전에 상품 페이지에서 꼭 확인해 주세요.<br>
+    표시된 가격은 각 상품 페이지에서 마지막으로 확인한 날짜 기준입니다.</p>
+    <div class="copy">
+      <span>© 살림메모 · 생활꿀템 기록장</span>
+      <a href="https://www.threads.net/@sallim_memo" target="_blank" rel="noopener">스레드 @sallim_memo ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   상품 추가 방법
+   아래 PRODUCTS 배열 맨 끝에 항목을 하나 넣고 커밋·푸시하면
+   페이지에 바로 반영됩니다.
+
+   no       : 번호 (숫자, 1부터 차례대로)
+   platform : 'coupang' | 'naver' | 'kakao'
+   name     : 상품명
+   spec     : 모델명·규격 (없으면 빈 문자열)
+   price    : 확인한 가격 (문자열, 예: '24,900원')
+   note     : 짧은 한 줄 메모
+   url      : 실제 제휴 링크 (추측으로 만들지 말 것)
+   checked  : 마지막으로 가격을 확인한 날짜 ('YYYY-MM-DD')
+   ───────────────────────────────────────────────────────────── */
+const PRODUCTS = [
+  {
+    no: 1,
+    platform: 'coupang',
+    name: '쿠첸 IH BLACK 3400 3구 인덕션',
+    spec: 'CIR-PB331TOB2',
+    price: '259,470원',
+    note: '빌트인 3구 인덕션 · 타공 560×480mm',
+    url: 'https://link.coupang.com/a/jvYkA8QxuC',
+    checked: '2026-12-16'
+  },
+  {
+    no: 2,
+    platform: 'naver',
+    name: '따수미 시그니처 난방텐트 킹',
+    spec: '',
+    price: '112,900원',
+    note: '겨울 난방텐트 · 설치 10~20분, 결로 주의',
+    url: 'https://naver.me/5Ne4gA7c',
+    checked: '2026-12-13'
+  },
+  {
+    no: 3,
+    platform: 'kakao',
+    name: '온브릭스 홀리데이 에디션 설향딸기 750g',
+    spec: '24~30과 · 특품',
+    price: '24,900원',
+    note: '크리스마스 선물용 제철 딸기',
+    url: 'https://gift-link.kakao.com/c/WAkyelqP',
+    checked: '2026-12-17'
+  }
+];
+
+const PLATFORMS = {
+  coupang: { label: '쿠팡', cls: 'coupang' },
+  naver:   { label: '네이버', cls: 'naver' },
+  kakao:   { label: '카톡선물', cls: 'kakao' }
+};
+
+const state = { q: '', platform: 'all' };
+
+const $q = document.getElementById('q');
+const $clear = document.getElementById('clear');
+const $list = document.getElementById('list');
+const $empty = document.getElementById('empty');
+const $emptyTitle = document.getElementById('empty-title');
+const $emptyMsg = document.getElementById('empty-msg');
+const $count = document.getElementById('count');
+const $tabs = Array.from(document.querySelectorAll('.tab'));
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+function escapeRegExp(value){
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function padNo(no){
+  return String(no).padStart(2, '0');
+}
+function formatChecked(dateStr){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+  return m ? (Number(m[2]) + '/' + Number(m[3]) + ' 확인') : '';
+}
+function searchText(p){
+  const pf = PLATFORMS[p.platform] ? PLATFORMS[p.platform].label : '';
+  return [p.no, padNo(p.no), p.name, p.spec, p.note, p.price, pf]
+    .filter(Boolean).join(' ').toLowerCase();
+}
+
+function parseQuery(raw){
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) return { text: '', numeric: null, tokens: [] };
+  const cleaned = trimmed.replace(/^#/, '').replace(/\s*(번|호)$/, '').trim();
+  const numeric = /^\d+$/.test(cleaned) ? parseInt(cleaned, 10) : null;
+  const tokens = trimmed.toLowerCase().split(/\s+/).filter(Boolean).map(function(t){
+    const t2 = t.replace(/^#/, '');
+    return /^\d+(번|호)$/.test(t2) ? t2.replace(/(번|호)$/, '') : t2;
+  });
+  return { text: trimmed, numeric: numeric, tokens: tokens };
+}
+
+function getVisible(){
+  const q = parseQuery(state.q);
+  const pool = PRODUCTS.filter(function(p){
+    return state.platform === 'all' || p.platform === state.platform;
+  });
+  if (!q.text) return { items: pool, exact: false, query: q };
+
+  if (q.numeric !== null) {
+    const exact = pool.filter(function(p){ return p.no === q.numeric; });
+    if (exact.length) return { items: exact, exact: true, query: q };
+    const partial = pool.filter(function(p){
+      return String(p.no).includes(String(q.numeric)) || padNo(p.no).includes(q.text.replace(/^#/, ''));
+    });
+    return { items: partial, exact: false, query: q };
+  }
+
+  const items = pool.filter(function(p){
+    const hay = searchText(p);
+    return q.tokens.every(function(t){ return hay.includes(t); });
+  });
+  return { items: items, exact: false, query: q };
+}
+
+function highlight(text, tokens){
+  const safe = escapeHTML(text);
+  if (!tokens || !tokens.length) return safe;
+  const parts = tokens
+    .filter(function(t){ return t && String(t).length; })
+    .map(function(t){ return escapeRegExp(escapeHTML(t)); })
+    .sort(function(a, b){ return b.length - a.length; });
+  if (!parts.length) return safe;
+  const re = new RegExp('(' + parts.join('|') + ')', 'gi');
+  return safe.replace(re, '<mark>$1</mark>');
+}
+
+function platformCount(platform){
+  if (platform === 'all') return PRODUCTS.length;
+  return PRODUCTS.filter(function(p){ return p.platform === platform; }).length;
+}
+
+function render(){
+  const result = getVisible();
+  const items = result.items;
+  const tokens = result.query.tokens;
+
+  Object.keys(PLATFORMS).concat('all').forEach(function(key){
+    const el = document.querySelector('[data-count="' + key + '"]');
+    if (el) el.textContent = String(platformCount(key));
+  });
+
+  $tabs.forEach(function(tab){
+    tab.setAttribute('aria-pressed', tab.dataset.platform === state.platform ? 'true' : 'false');
+  });
+
+  $list.innerHTML = items.map(function(p){
+    const pf = PLATFORMS[p.platform] || { label: p.platform, cls: 'coupang' };
+    const checked = formatChecked(p.checked);
+    const numText = padNo(p.no);
+    return (
+      '<a class="card' + (result.exact ? ' exact' : '') + '" href="' + escapeHTML(p.url) + '"' +
+      ' target="_blank" rel="sponsored nofollow noopener"' +
+      ' aria-label="' + escapeHTML(numText + '번 ' + p.name + ' 상품 페이지 열기 (새 창)') + '">' +
+        '<span class="num" aria-hidden="true">' + escapeHTML(numText) + '</span>' +
+        '<span class="card-body">' +
+          '<span class="badges">' +
+            '<span class="badge ' + escapeHTML(pf.cls) + '">' + escapeHTML(pf.label) + '</span>' +
+            (checked ? '<span class="checked">' + escapeHTML(checked) + '</span>' : '') +
+          '</span>' +
+          '<span class="name">' + highlight(p.name, tokens) + '</span>' +
+          (p.spec ? '<span class="spec">' + highlight(p.spec, tokens) + '</span>' : '') +
+          (p.note ? '<span class="note">' + highlight(p.note, tokens) + '</span>' : '') +
+          '<span class="price-row">' +
+            '<span class="price">' + highlight(p.price, tokens) + '</span>' +
+            '<span class="go">상품 보기 →</span>' +
+          '</span>' +
+        '</span>' +
+      '</a>'
+    );
+  }).join('');
+
+  if (items.length === 0) {
+    $empty.hidden = false;
+    if (PRODUCTS.length === 0) {
+      $emptyTitle.textContent = '아직 등록된 상품이 없어요';
+      $emptyMsg.textContent = '12월 20일부터 살림 꿀템 1번이 올라옵니다. 조금만 기다려 주세요!';
+    } else if (result.query.numeric !== null) {
+      $emptyTitle.textContent = result.query.numeric + '번 상품은 아직 없어요';
+      $emptyMsg.textContent = '번호를 다시 확인해 보시거나 다른 검색어로 찾아보세요. 12월 20일부터 살림 꿀템이 하나씩 올라옵니다.';
+    } else {
+      $emptyTitle.textContent = '찾으시는 상품이 아직 없어요';
+      $emptyMsg.textContent = '다른 번호나 검색어로 찾아보세요. 12월 20일부터 살림 꿀템 1번이 올라옵니다.';
+    }
+  } else {
+    $empty.hidden = true;
+  }
+
+  if (result.query.text) {
+    if (result.exact) {
+      $count.innerHTML = '<strong>' + escapeHTML(result.query.numeric) + '번</strong> 상품을 찾았어요';
+    } else {
+      $count.innerHTML = '‘' + escapeHTML(result.query.text) + '’ 검색 결과 <strong>' + items.length + '</strong>개';
+    }
+  } else if (state.platform !== 'all') {
+    $count.innerHTML = escapeHTML(PLATFORMS[state.platform].label) + ' 상품 <strong>' + items.length + '</strong>개';
+  } else {
+    $count.innerHTML = '전체 <strong>' + items.length + '</strong>개 상품';
+  }
+
+  $clear.hidden = !$q.value;
+}
+
+function readURL(){
+  const params = new URLSearchParams(location.search);
+  let q = params.get('q') || '';
+  let platform = params.get('platform') || 'all';
+
+  if (!q && location.hash) {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) {}
+    if (h.indexOf('q=') === 0) q = h.slice(2);
+    else if (/^\d+$/.test(h)) q = h;
+  }
+  if (!PLATFORMS[platform] && platform !== 'all') platform = 'all';
+
+  state.q = q;
+  state.platform = platform;
+  $q.value = q;
+}
+
+function writeURL(){
+  if (!window.history || !history.replaceState) return;
+  const params = new URLSearchParams();
+  const q = state.q.trim();
+  if (q) params.set('q', q);
+  if (state.platform !== 'all') params.set('platform', state.platform);
+  const qs = params.toString();
+  const next = location.pathname + (qs ? '?' + qs : '');
+  if (location.search !== (qs ? '?' + qs : '') || location.hash) {
+    history.replaceState(null, '', next);
+  }
+}
+
+$q.addEventListener('input', function(){
+  state.q = $q.value;
+  writeURL();
+  render();
+});
+$q.addEventListener('search', function(){
+  state.q = $q.value;
+  writeURL();
+  render();
+});
+$clear.addEventListener('click', function(){
+  $q.value = '';
+  state.q = '';
+  writeURL();
+  render();
+  $q.focus();
+});
+$tabs.forEach(function(tab){
+  tab.addEventListener('click', function(){
+    state.platform = tab.dataset.platform;
+    writeURL();
+    render();
+  });
+});
+window.addEventListener('hashchange', function(){
+  readURL();
+  render();
+});
+
+readURL();
+render();
+</script>
+</body>
+</html>
