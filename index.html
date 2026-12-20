@@ -5,217 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>살림메모 상품 링크 | 번호로 찾기</title>
 <meta name="description" content="살림메모(@sallim_memo)에서 소개한 살림·생활꿀템을 번호나 상품 이름으로 빠르게 찾아보세요.">
-<meta name="theme-color" content="#FAF6ED">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="살림메모 상품 링크 | 번호로 찾기">
 <meta property="og:description" content="직접 써보고 괜찮았던 살림·생활꿀템 기록장. 스레드에서 본 번호나 상품 이름으로 찾아보세요.">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --cream:#FAF6ED;
-  --paper:#FFFDF8;
-  --ink:#1C2B24;
-  --muted:#5F6F66;
-  --faint:#85948B;
-  --line:#E7DFCE;
-  --green:#1F513D;
-  --green-deep:#153B2C;
-  --sage:#E6EFE5;
-  --coral:#DE6446;
-  --coral-soft:#FBE9E2;
-  --mark:#FFE08A;
-  --radius:18px;
-  --shadow:0 8px 24px rgba(31,81,61,.09);
+  --bg:#FFFFFF;
+  --bg-soft:#F8F9FA;
+  --ink:#111827;
+  --ink-2:#374151;
+  --muted:#6B7280;
+  --faint:#9CA3AF;
+  --line:#E5E7EB;
+  --line-2:#D1D5DB;
+  --chip:#F3F4F6;
+  --accent:#14532D;
+  --accent-hover:#0F3F22;
+  --accent-soft:#F1F7F3;
+  --mark:#DDF0E4;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--cream);
+  background:var(--bg);
   color:var(--ink);
-  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
   font-size:16px;
   line-height:1.5;
   word-break:keep-all;
   overflow-wrap:anywhere;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 a{color:inherit}
 button,input{font:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.wrap{width:100%;max-width:860px;margin:0 auto;padding-left:20px;padding-right:20px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-left:18px;padding-right:18px}
 
-/* ── 상단 헤더 ─────────────────────────── */
-.hero{
-  background:
-    radial-gradient(820px 360px at 88% -12%, #DCEADC 0%, rgba(220,234,220,0) 62%),
-    radial-gradient(620px 300px at -12% 112%, #FBEDE4 0%, rgba(251,237,228,0) 62%),
-    linear-gradient(180deg,#FBF8F0 0%, #F6F1E4 100%);
-  border-bottom:1px solid var(--line);
-  padding-top:calc(env(safe-area-inset-top, 0px) + 20px);
-  padding-bottom:26px;
-}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
-.logo{
-  width:34px;height:34px;border-radius:11px;background:var(--green);color:#fff;
-  display:grid;place-items:center;font-size:17px;font-weight:800;letter-spacing:-.02em;
-  box-shadow:0 3px 8px rgba(31,81,61,.22);flex:none;
-}
-.brand-name{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--green-deep);white-space:nowrap}
-.brand-name .handle{font-size:12.5px;font-weight:600;color:#63766B;letter-spacing:0;margin-left:1px}
-.threads-link{
-  display:inline-flex;align-items:center;gap:5px;flex:none;
-  font-size:13px;font-weight:700;color:var(--green);text-decoration:none;
-  background:rgba(255,255,255,.72);border:1px solid rgba(31,81,61,.22);
-  border-radius:999px;padding:8px 12px;min-height:38px;
-  transition:background .15s,border-color .15s;
-}
-.threads-link:hover,.threads-link:focus-visible{background:#fff;border-color:var(--green)}
-.hero h1{
-  margin:24px 0 8px;font-size:clamp(30px,7.6vw,44px);line-height:1.17;
-  font-weight:850;letter-spacing:-.035em;color:var(--green-deep);
-}
-.hero h1 .accent{
-  background:linear-gradient(transparent 62%, #F6D9CC 62%);
-  padding:0 2px;
-}
-.tagline{margin:0;font-size:15.5px;font-weight:650;color:#33493F}
-.hint{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
-.hint strong{color:var(--green-deep);font-weight:800}
+/* ── 헤더 ─────────────────────────────── */
+.header{padding-top:calc(env(safe-area-inset-top, 0px) + 22px);padding-bottom:18px;background:var(--bg)}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{margin:0;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+.threads{flex:none;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
+.threads:hover,.threads:focus-visible{color:var(--ink)}
+.sub{margin:7px 0 0;font-size:14px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
 
-.searchbox{
-  margin-top:18px;display:flex;align-items:center;gap:4px;
-  height:56px;padding:0 8px 0 14px;background:#fff;
-  border:1.5px solid #C8D8CC;border-radius:16px;
-  box-shadow:0 8px 20px rgba(31,81,61,.08);
+.search{
+  margin-top:16px;display:flex;align-items:center;gap:6px;
+  height:54px;padding:0 8px 0 14px;background:#fff;
+  border:1px solid var(--line-2);border-radius:12px;
   transition:border-color .15s, box-shadow .15s;
 }
-.searchbox:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,81,61,.12)}
-.searchbox .ico{flex:none;width:21px;height:21px;color:#6B8075;display:block}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(20,83,45,.12)}
+.search .ico{flex:none;width:20px;height:20px;color:var(--faint)}
 #q{
   flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;
-  font-size:17px;font-weight:650;color:var(--ink);padding:0 6px;
+  padding:0 4px;font-size:16px;font-weight:500;color:var(--ink);
   -webkit-appearance:none;appearance:none;
 }
-#q::placeholder{color:#8A998F;font-weight:500}
+#q::placeholder{color:var(--faint);font-weight:400}
 #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;display:none}
 #clear{
-  flex:none;width:38px;height:38px;border:0;border-radius:50%;
-  background:#F0ECE1;color:#4C6055;font-size:20px;line-height:1;cursor:pointer;
+  flex:none;width:34px;height:34px;border:0;border-radius:50%;
+  background:var(--chip);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;
   display:grid;place-items:center;
 }
 #clear[hidden]{display:none}
-#clear:hover,#clear:focus-visible{background:#E6E0D0}
+#clear:hover,#clear:focus-visible{background:var(--line);color:var(--ink)}
 
-/* ── 본문 ─────────────────────────────── */
-main{padding-top:18px;padding-bottom:8px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+/* ── 플랫폼 탭 ─────────────────────────── */
+.tabbar{position:sticky;top:0;z-index:20;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
-  flex:none;display:inline-flex;align-items:center;gap:6px;
-  min-height:40px;padding:8px 14px;border-radius:999px;cursor:pointer;
-  border:1px solid #D8CFBE;background:var(--paper);color:#364A40;
-  font-size:14px;font-weight:700;white-space:nowrap;
-  transition:background .15s,border-color .15s,color .15s;
+  position:relative;flex:none;display:inline-flex;align-items:center;gap:5px;
+  min-height:47px;padding:13px 0 11px;margin-bottom:-1px;
+  border:0;border-bottom:2px solid transparent;background:none;
+  color:var(--muted);font-size:14px;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s;
 }
-.tab .cnt{font-size:12px;font-weight:700;opacity:.7}
-.tab[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.tab[aria-pressed="true"] .cnt{opacity:.85}
-.tab:focus-visible{outline:3px solid rgba(222,100,70,.4);outline-offset:2px}
+.tab .cnt{font-size:11.5px;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab[aria-pressed="true"] .cnt{color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-.count{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
-.count strong{color:var(--green-deep);font-weight:800}
+/* ── 목록 ─────────────────────────────── */
+main{padding-bottom:28px}
+.count{margin:14px 0 2px;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.count strong{color:var(--ink);font-weight:700}
 
-.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
-@media (min-width:760px){
-  .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list{margin-top:4px;border-top:1px solid var(--line)}
+.row{display:block;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .12s}
+.row:hover{background:var(--bg-soft)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.row.has-img{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:14px;align-items:center}
+.row.exact{background:var(--accent-soft)}
+.row.exact .no{background:var(--accent);color:#fff}
+.row.exact .checked{color:var(--accent)}
+
+.thumb{display:block;width:68px;height:68px;border-radius:12px;overflow:hidden;background:var(--chip);border:1px solid var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+
+.body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.meta{display:flex;align-items:center;gap:7px;min-width:0}
+.no{
+  display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:6px;
+  background:var(--chip);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;
 }
-
-.card{
-  display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;text-decoration:none;color:inherit;
-  box-shadow:0 4px 14px rgba(31,81,61,.05);
-  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+.pf{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.checked{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.name{display:block;font-size:15.5px;font-weight:600;line-height:1.45;letter-spacing:-.015em;color:var(--ink)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:3px}
+.info{
+  flex:1;min-width:0;display:block;font-size:12.5px;line-height:1.55;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;letter-spacing:-.005em;
 }
-.card:hover,.card:focus-visible{
-  border-color:#BCD1C0;box-shadow:var(--shadow);transform:translateY(-1px);
-}
-.card:focus-visible{outline:3px solid rgba(31,81,61,.28);outline-offset:2px}
-.card:active{transform:translateY(0)}
-.card.exact{border-color:var(--coral);box-shadow:0 0 0 3px rgba(222,100,70,.16), var(--shadow)}
-
-.num{
-  width:58px;height:58px;border-radius:16px;flex:none;
-  display:grid;place-items:center;
-  background:var(--sage);border:1px solid #D1E1D3;color:var(--green-deep);
-  font-size:20px;font-weight:850;letter-spacing:-.02em;
-  font-variant-numeric:tabular-nums;
-}
-.card.exact .num{background:var(--coral);border-color:var(--coral);color:#fff}
-
-.card-body{min-width:0;display:flex;flex-direction:column;gap:5px}
-.badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.badge{
-  display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;
-  padding:3px 8px;border-radius:999px;letter-spacing:.01em;line-height:1.4;
-}
-.badge.coupang{background:#FCEAE5;color:#B23A22}
-.badge.naver{background:#E3F7EB;color:#0B7040}
-.badge.kakao{background:#FFF3C0;color:#654E00}
-.badge.ohou{background:#FDECEF;color:#B02A45}
-.badge.threeh{background:#E8EEFB;color:#2D4A8A}
-.checked{font-size:11.5px;font-weight:600;color:var(--faint)}
-
-.name{display:block;font-size:16.5px;font-weight:800;line-height:1.38;letter-spacing:-.015em;color:var(--ink)}
-.spec{display:block;font-size:12.5px;font-weight:600;color:#7A8A81;margin-top:-2px}
-.note{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
-.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px}
-.price{font-size:16px;font-weight:850;letter-spacing:-.01em;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.info .price{color:var(--ink-2);font-weight:600}
+.info .sep{margin:0 4px;color:var(--line-2)}
 .go{
-  display:inline-flex;align-items:center;white-space:nowrap;
-  font-size:12.5px;font-weight:800;color:#fff;background:var(--coral);
-  padding:6px 11px;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:34px;padding:0 12px;border-radius:8px;
+  background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
 }
-mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+.row:hover .go{background:var(--accent-hover)}
 
-.empty{
-  margin-top:12px;background:var(--paper);border:1px dashed #CFC5B2;
-  border-radius:var(--radius);padding:32px 20px;text-align:center;
-}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+
+/* ── 빈 결과 ───────────────────────────── */
+.empty{padding:56px 0 40px;text-align:center}
 .empty[hidden]{display:none}
-.empty .mark{
-  width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
-  background:var(--sage);color:var(--green);display:grid;place-items:center;
+.empty h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.empty p{margin:6px auto 0;max-width:420px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.empty-link{
+  display:inline-flex;align-items:center;justify-content:center;height:38px;margin-top:18px;padding:0 14px;
+  border:1px solid var(--line-2);border-radius:8px;background:#fff;color:var(--ink);
+  font-size:13px;font-weight:600;text-decoration:none;
 }
-.empty .mark svg{width:24px;height:24px}
-.empty h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--green-deep)}
-.empty p{margin:7px auto 0;max-width:420px;font-size:14px;line-height:1.6;color:var(--muted)}
-.empty .empty-link{
-  display:inline-flex;align-items:center;min-height:40px;margin-top:16px;padding:8px 16px;
-  border-radius:999px;border:1px solid var(--green);color:var(--green);
-  font-size:13.5px;font-weight:800;text-decoration:none;background:#fff;
-}
-.empty .empty-link:hover,.empty .empty-link:focus-visible{background:var(--green);color:#fff}
+.empty-link:hover,.empty-link:focus-visible{border-color:var(--ink)}
 
 /* ── 푸터 ─────────────────────────────── */
-footer{
-  margin-top:30px;background:#163D2D;color:#DCE9E0;
-  padding:24px 0 calc(28px + env(safe-area-inset-bottom, 0px));
-}
-.disclosure{margin:0 0 7px;font-size:12.5px;line-height:1.6;font-weight:600;color:#F2F7F3}
-.fine{margin:13px 0 0;font-size:12px;line-height:1.65;color:#A9C0B3}
+footer{margin-top:20px;background:var(--bg-soft);border-top:1px solid var(--line);padding:22px 0 calc(26px + env(safe-area-inset-bottom, 0px))}
+.disclosure{margin:0 0 5px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.fine{margin:12px 0 0;font-size:11.5px;line-height:1.65;color:var(--faint)}
 .copy{
-  margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);
+  margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  font-size:12px;font-weight:600;color:#C9D9CE;
+  font-size:11.5px;font-weight:500;color:var(--muted);
 }
-.copy a{color:#fff;text-underline-offset:2px}
-.copy a:hover,.copy a:focus-visible{color:#FFE08A}
+.copy a{color:var(--muted);text-decoration:none}
+.copy a:hover,.copy a:focus-visible{color:var(--ink)}
 
+@media (min-width:700px){
+  .header{padding-top:34px;padding-bottom:20px}
+  .row{padding:17px 0}
+}
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;scroll-behavior:auto !important}
 }
@@ -223,56 +176,46 @@ footer{
 </head>
 <body>
 
-<header class="hero">
+<header class="header">
   <div class="wrap">
-    <div class="topline">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">살</span>
-        <span class="brand-name">살림메모 <span class="handle">(@sallim_memo)</span></span>
-      </div>
-      <a class="threads-link" href="https://www.threads.net/@sallim_memo" target="_blank" rel="noopener" aria-label="스레드 @sallim_memo 프로필 열기 (새 창)">
-        스레드 프로필 <span aria-hidden="true">↗</span>
-      </a>
+    <div class="header-top">
+      <h1 class="brand">살림메모</h1>
+      <a class="threads" href="https://www.threads.net/@sallim_memo" target="_blank" rel="noopener">스레드 @sallim_memo <span aria-hidden="true">↗</span></a>
     </div>
+    <p class="sub">스레드 댓글의 번호나 상품명을 검색해 보세요.</p>
 
-    <h1>번호로 찾는 <span class="accent">살림 꿀템</span></h1>
-    <p class="tagline">직접 써보고 괜찮았던 살림·생활꿀템 기록장</p>
-    <p class="hint">스레드 글에서 본 <strong>번호</strong>나 <strong>상품 이름</strong>을 입력해 보세요.</p>
-
-    <div class="searchbox" role="search">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+    <div class="search" role="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
         <path d="M20 20l-3.6-3.6"></path>
       </svg>
       <label class="sr-only" for="q">번호 또는 상품명 검색</label>
       <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false"
-             placeholder="번호나 상품명 (예: 1, 딸기)" aria-describedby="count">
+             placeholder="번호나 상품명 검색 (예: 107)" aria-describedby="count">
       <button id="clear" type="button" hidden aria-label="검색어 지우기">×</button>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="tabs" role="group" aria-label="플랫폼 필터">
-    <button class="tab" type="button" data-platform="all" aria-pressed="true">전체 <span class="cnt" data-count="all">0</span></button>
-    <button class="tab" type="button" data-platform="coupang" aria-pressed="false">쿠팡 <span class="cnt" data-count="coupang">0</span></button>
-    <button class="tab" type="button" data-platform="naver" aria-pressed="false">네이버 <span class="cnt" data-count="naver">0</span></button>
-    <button class="tab" type="button" data-platform="kakao" aria-pressed="false">카톡선물 <span class="cnt" data-count="kakao">0</span></button>
-    <button class="tab" type="button" data-platform="ohou" aria-pressed="false">오늘의집 <span class="cnt" data-count="ohou">0</span></button>
-    <button class="tab" type="button" data-platform="threeh" aria-pressed="false">세시간전 <span class="cnt" data-count="threeh">0</span></button>
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="플랫폼 필터">
+      <button class="tab" type="button" data-platform="all" aria-pressed="true">전체 <span class="cnt" data-count="all">0</span></button>
+      <button class="tab" type="button" data-platform="coupang" aria-pressed="false">쿠팡 <span class="cnt" data-count="coupang">0</span></button>
+      <button class="tab" type="button" data-platform="naver" aria-pressed="false">네이버 <span class="cnt" data-count="naver">0</span></button>
+      <button class="tab" type="button" data-platform="ohou" aria-pressed="false">오늘의집 <span class="cnt" data-count="ohou">0</span></button>
+      <button class="tab" type="button" data-platform="kakao" aria-pressed="false">카톡선물 <span class="cnt" data-count="kakao">0</span></button>
+      <button class="tab" type="button" data-platform="threeh" aria-pressed="false">세시간전 <span class="cnt" data-count="threeh">0</span></button>
+    </div>
   </div>
+</div>
 
+<main class="wrap">
   <p id="count" class="count" aria-live="polite"></p>
 
   <section id="list" class="list" aria-label="상품 목록"></section>
 
   <div id="empty" class="empty" hidden>
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="11" cy="11" r="7"></circle>
-        <path d="M20 20l-3.6-3.6"></path>
-      </svg>
-    </div>
     <h2 id="empty-title">찾으시는 상품이 아직 없어요</h2>
     <p id="empty-msg">번호를 다시 확인해 보시거나 다른 검색어로 찾아보세요.</p>
     <a class="empty-link" href="https://www.threads.net/@sallim_memo" target="_blank" rel="noopener">스레드 @sallim_memo 보기 ↗</a>
@@ -303,12 +246,13 @@ footer{
    페이지에 바로 반영됩니다.
 
    no       : 번호 (숫자, 1부터 차례대로)
-   platform : 'coupang' | 'naver' | 'kakao'
+   platform : 'coupang' | 'naver' | 'kakao' | 'ohou' | 'threeh'
    name     : 상품명
    spec     : 모델명·규격 (없으면 빈 문자열)
    price    : 확인한 가격 (문자열, 예: '24,900원')
    note     : 짧은 한 줄 메모
    url      : 실제 제휴 링크 (추측으로 만들지 말 것)
+   img      : 상품 사진 경로 (예: 'img/3.jpg', 없으면 빈 문자열 → 번호 배지로 표시)
    checked  : 마지막으로 가격을 확인한 날짜 ('YYYY-MM-DD')
    ───────────────────────────────────────────────────────────── */
 const PRODUCTS = [
@@ -320,6 +264,7 @@ const PRODUCTS = [
     price: "259,470원",
     note: "빌트인 3구 인덕션 · 타공 560×480mm",
     url: "https://link.coupang.com/a/jvYkA8QxuC",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -330,6 +275,7 @@ const PRODUCTS = [
     price: "112,900원",
     note: "겨울 난방텐트 · 설치 10~20분, 결로 주의",
     url: "https://naver.me/5Ne4gA7c",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -340,6 +286,7 @@ const PRODUCTS = [
     price: "24,900원",
     note: "크리스마스 선물용 제철 딸기",
     url: "https://gift-link.kakao.com/c/WAkyelqP",
+    img: "img/3.jpg",
     checked: "2026-12-17",
   },
   {
@@ -350,6 +297,7 @@ const PRODUCTS = [
     price: "5,210원",
     note: "싱크대·팬트리 정리박스",
     url: "https://link.coupang.com/a/i8QUbx7wBN",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -360,6 +308,7 @@ const PRODUCTS = [
     price: "11,120원",
     note: "와우 10,000원 · 후숙·보관 팁",
     url: "https://link.coupang.com/a/i8RKzx4bdY",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -370,6 +319,7 @@ const PRODUCTS = [
     price: "13,200원",
     note: "강아지 훈련·노즈워크 간식",
     url: "https://link.coupang.com/a/i8ZASt9tdY",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -380,6 +330,7 @@ const PRODUCTS = [
     price: "20,990원",
     note: "정가 24,900원 · 야간 산책",
     url: "https://link.coupang.com/a/i9uEE4wpUq",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -390,6 +341,7 @@ const PRODUCTS = [
     price: "24,800원",
     note: "50% 할인 · 상품평 55",
     url: "https://link.coupang.com/a/i9yNwo3c5c",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -400,6 +352,7 @@ const PRODUCTS = [
     price: "11,820원",
     note: "46% 할인 · 리뷰 693",
     url: "https://link.coupang.com/a/i9yQopfWxM",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -410,6 +363,7 @@ const PRODUCTS = [
     price: "47,900원",
     note: "수수료 5% · 예상 수익 2,395원",
     url: "https://naver.me/xy7aBAuv",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -420,6 +374,7 @@ const PRODUCTS = [
     price: "10,500원",
     note: "평점 4.81 · 리뷰 5,319",
     url: "https://naver.me/xcgyTEP2",
+    img: "",
     checked: "2026-12-02",
   },
   {
@@ -430,6 +385,7 @@ const PRODUCTS = [
     price: "7,420원",
     note: "강아지 크리스마스 옷 · 무료배송",
     url: "https://link.coupang.com/a/ja9IyDB5LU",
+    img: "",
     checked: "2026-12-03",
   },
   {
@@ -440,6 +396,7 @@ const PRODUCTS = [
     price: "18,900원",
     note: "정가 38,900원 · 상품평 315",
     url: "https://link.coupang.com/a/jauYJJvBO8",
+    img: "",
     checked: "2026-12-03",
   },
   {
@@ -450,6 +407,7 @@ const PRODUCTS = [
     price: "27,900원",
     note: "와우 25,110원 · 220V 전용",
     url: "https://link.coupang.com/a/jbdaCXUVcO",
+    img: "",
     checked: "2026-12-03",
   },
   {
@@ -460,6 +418,7 @@ const PRODUCTS = [
     price: "15,800원",
     note: "상품평 350 · 무료배송",
     url: "https://link.coupang.com/a/jb3OnZRDhI",
+    img: "",
     checked: "2026-12-04",
   },
   {
@@ -470,6 +429,7 @@ const PRODUCTS = [
     price: "9,800원",
     note: "연말 강아지 장난감",
     url: "https://link.coupang.com/a/jb3ZBYSzPo",
+    img: "",
     checked: "2026-12-04",
   },
   {
@@ -480,6 +440,7 @@ const PRODUCTS = [
     price: "26,900원",
     note: "한일의료기 탄소열선 전기요",
     url: "https://link.coupang.com/a/jb3WuZCfNQ",
+    img: "",
     checked: "2026-12-04",
   },
   {
@@ -490,6 +451,7 @@ const PRODUCTS = [
     price: "13,410원",
     note: "40% 할인 · 노즈워크 담요",
     url: "https://link.coupang.com/a/jdJKesrOWO",
+    img: "",
     checked: "2026-12-05",
   },
   {
@@ -500,6 +462,7 @@ const PRODUCTS = [
     price: "15,900원",
     note: "발바닥 보습제 · 배송비 3,500원",
     url: "https://link.coupang.com/a/jdJLOHR98m",
+    img: "",
     checked: "2026-12-05",
   },
   {
@@ -510,6 +473,7 @@ const PRODUCTS = [
     price: "12,530원",
     note: "30% 할인 · 크리스마스 망토",
     url: "https://link.coupang.com/a/jdJqVAsOBM",
+    img: "",
     checked: "2026-12-05",
   },
   {
@@ -520,6 +484,7 @@ const PRODUCTS = [
     price: "15,900원",
     note: "산책 후 발 세정제 · 묶음배송",
     url: "https://link.coupang.com/a/jehrcGJt7e",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -530,6 +495,7 @@ const PRODUCTS = [
     price: "5,000원",
     note: "산책 후 발 닦는 티슈",
     url: "https://link.coupang.com/a/jehsMWnYfQ",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -540,6 +506,7 @@ const PRODUCTS = [
     price: "7,590원",
     note: "상품평 1,900 · 무료배송",
     url: "https://link.coupang.com/a/jfoFRSIAFh",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -550,6 +517,7 @@ const PRODUCTS = [
     price: "49,420원",
     note: "45% 할인 · 상품평 324",
     url: "https://link.coupang.com/a/jfobqQgE9s",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -560,6 +528,7 @@ const PRODUCTS = [
     price: "9,900원",
     note: "69% 할인 · 상품평 3,394",
     url: "https://link.coupang.com/a/jfpaKeLykC",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -570,6 +539,7 @@ const PRODUCTS = [
     price: "241,530원",
     note: "상품평 12 · 무료배송",
     url: "https://link.coupang.com/a/jgmvQPNoM8",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -580,6 +550,7 @@ const PRODUCTS = [
     price: "173,630원",
     note: "상품평 40 · 무료배송",
     url: "https://link.coupang.com/a/jgmxGaszoi",
+    img: "",
     checked: "2026-12-06",
   },
   {
@@ -590,6 +561,7 @@ const PRODUCTS = [
     price: "139,000원",
     note: "내돈내산 실사용 · 상품평 59",
     url: "https://link.coupang.com/a/jg19kdotga",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -600,6 +572,7 @@ const PRODUCTS = [
     price: "18,800원",
     note: "와우쿠폰 적용 · 상품평 3,889",
     url: "https://link.coupang.com/a/jg2r8Jj2Rw",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -610,6 +583,7 @@ const PRODUCTS = [
     price: "45,000원",
     note: "정가 146,000원 · 3시간 타이머",
     url: "https://link.coupang.com/a/jg2xI2NwXI",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -620,6 +594,7 @@ const PRODUCTS = [
     price: "39,700원",
     note: "무료배송 · 일본 매장 한정",
     url: "https://link.coupang.com/a/jg9aBpzUXI",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -630,6 +605,7 @@ const PRODUCTS = [
     price: "201,300원",
     note: "리셀 상품 · 리뷰 0",
     url: "https://link.coupang.com/a/jhwJnyCRcy",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -640,6 +616,7 @@ const PRODUCTS = [
     price: "28,260원",
     note: "25% 할인 · 평점 4.5",
     url: "https://link.coupang.com/a/jhwOy5A43o",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -650,6 +627,7 @@ const PRODUCTS = [
     price: "158,700원",
     note: "리셀 상품 · 리뷰 0",
     url: "https://link.coupang.com/a/jhwQetznwr",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -660,6 +638,7 @@ const PRODUCTS = [
     price: "35,000원",
     note: "무료배송 · 상품평 185",
     url: "https://link.coupang.com/a/jhynAbGVzM",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -670,6 +649,7 @@ const PRODUCTS = [
     price: "28,800원",
     note: "쿠폰가 23,920원 · 무료배송",
     url: "https://naver.me/xgXnT7QU",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -680,6 +660,7 @@ const PRODUCTS = [
     price: "22,500원",
     note: "무료배송",
     url: "https://naver.me/5l2rCazy",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -690,6 +671,7 @@ const PRODUCTS = [
     price: "25,900원",
     note: "수수료 18% · 예상 수익 4,662원",
     url: "https://naver.me/FsoBFh7I",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -700,6 +682,7 @@ const PRODUCTS = [
     price: "58,000원",
     note: "미사용 대체 상품 · 수수료 12%",
     url: "https://naver.me/Fc6djdny",
+    img: "",
     checked: "2026-12-07",
   },
   {
@@ -710,6 +693,7 @@ const PRODUCTS = [
     price: "23,800원",
     note: "수수료 16% · 리뷰 22,612",
     url: "https://naver.me/5nhUvQPV",
+    img: "",
     checked: "2026-12-08",
   },
   {
@@ -720,6 +704,7 @@ const PRODUCTS = [
     price: "29,800원",
     note: "수수료 12% · 리뷰 49,795",
     url: "https://naver.me/xvC1I8e1",
+    img: "",
     checked: "2026-12-08",
   },
   {
@@ -730,6 +715,7 @@ const PRODUCTS = [
     price: "42,900원",
     note: "멤버십쿠폰가 37,030원 · 수수료 18%",
     url: "https://naver.me/GWWgf4d7",
+    img: "",
     checked: "2026-12-08",
   },
   {
@@ -740,6 +726,7 @@ const PRODUCTS = [
     price: "16,900원",
     note: "수수료 18% · 평점 4.55",
     url: "https://naver.me/5Vxy43ki",
+    img: "",
     checked: "2026-12-08",
   },
   {
@@ -750,6 +737,7 @@ const PRODUCTS = [
     price: "11,000원",
     note: "수수료 8% · 배송비 3,000원",
     url: "https://naver.me/FkaoEERi",
+    img: "",
     checked: "2026-12-08",
   },
   {
@@ -760,6 +748,7 @@ const PRODUCTS = [
     price: "110,700원",
     note: "정가 123,000원 · 수수료 5%",
     url: "https://naver.me/xiLR1VT4",
+    img: "",
     checked: "2026-12-08",
   },
   {
@@ -770,6 +759,7 @@ const PRODUCTS = [
     price: "7,490원",
     note: "비교 후보 · 평점 3.5",
     url: "https://link.coupang.com/a/jkTBY4lHjM",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -780,6 +770,7 @@ const PRODUCTS = [
     price: "12,900원",
     note: "장당 806원 · 상품평 76",
     url: "https://link.coupang.com/a/jkTE58dkEm",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -790,6 +781,7 @@ const PRODUCTS = [
     price: "1,800원",
     note: "데코용 스티커 · 패치 아님",
     url: "https://link.coupang.com/a/jkTGTp1VaC",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -800,6 +792,7 @@ const PRODUCTS = [
     price: "18,800원",
     note: "장당 783원 · 상품평 119",
     url: "https://link.coupang.com/a/jkTv3teguG",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -810,6 +803,7 @@ const PRODUCTS = [
     price: "12,900원",
     note: "상품평 10~40",
     url: "https://link.coupang.com/a/jkTz2AgYtU",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -820,6 +814,7 @@ const PRODUCTS = [
     price: "8,990원",
     note: "손뜨개 DIY · 평점 4.5",
     url: "https://link.coupang.com/a/jkZGySlXMG",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -830,6 +825,7 @@ const PRODUCTS = [
     price: "27,900원",
     note: "상품평 79,916 · 150W",
     url: "https://link.coupang.com/a/jkmrnv1ske",
+    img: "",
     checked: "2026-12-09",
   },
   {
@@ -840,6 +836,7 @@ const PRODUCTS = [
     price: "24,160원",
     note: "누름판 포함 · 상품평 895",
     url: "https://link.coupang.com/a/jl09d2bepw",
+    img: "",
     checked: "2026-12-10",
   },
   {
@@ -850,6 +847,7 @@ const PRODUCTS = [
     price: "25,010원",
     note: "5,000mAh · 정가 86,330원",
     url: "https://link.coupang.com/a/jl1c7GZwJM",
+    img: "img/54.jpg",
     checked: "2026-12-10",
   },
   {
@@ -860,6 +858,7 @@ const PRODUCTS = [
     price: "20,690원",
     note: "LED 150구 · 리모컨 포함",
     url: "https://link.coupang.com/a/jnGeNRXhFA",
+    img: "",
     checked: "2026-12-11",
   },
   {
@@ -870,6 +869,7 @@ const PRODUCTS = [
     price: "16,670원",
     note: "개당 167원 · 상품평 11,459",
     url: "https://link.coupang.com/a/jnGlEICybI",
+    img: "",
     checked: "2026-12-11",
   },
   {
@@ -880,6 +880,7 @@ const PRODUCTS = [
     price: "9,900원",
     note: "장당 990원 · 5kg은 장당 650원",
     url: "https://link.coupang.com/a/jnTO9nrBsr",
+    img: "",
     checked: "2026-12-11",
   },
   {
@@ -890,6 +891,7 @@ const PRODUCTS = [
     price: "280,790원",
     note: "상품평 652 · 한 달 1,000명+",
     url: "https://link.coupang.com/a/jpYfEj7sce",
+    img: "",
     checked: "2026-12-12",
   },
   {
@@ -900,6 +902,7 @@ const PRODUCTS = [
     price: "11,900원",
     note: "상품평 10,005 · 2세트 18,900원",
     url: "https://link.coupang.com/a/jpkZORzxim",
+    img: "",
     checked: "2026-12-12",
   },
   {
@@ -910,6 +913,7 @@ const PRODUCTS = [
     price: "3,239,000원",
     note: "세탁건조 일체형 · 수수료 7%",
     url: "https://naver.me/F8lFP7Tp",
+    img: "",
     checked: "2026-12-12",
   },
   {
@@ -920,6 +924,7 @@ const PRODUCTS = [
     price: "488,850원",
     note: "자동 먼지비움 · 상품평 1,641",
     url: "https://link.coupang.com/a/jqt6aIpa7o",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -930,6 +935,7 @@ const PRODUCTS = [
     price: "343,290원",
     note: "㎡당 5,537원 · 7종 비교",
     url: "https://link.coupang.com/a/jqt7uQmdXw",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -940,6 +946,7 @@ const PRODUCTS = [
     price: "83,700원",
     note: "내돈내산 재구매 · 1통 29,900원",
     url: "https://link.coupang.com/a/jrzTSv1rhI",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -950,6 +957,7 @@ const PRODUCTS = [
     price: "79,000원",
     note: "배송비 3,000원 · 리뷰 20,102",
     url: "https://naver.me/FtoUfqSe",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -960,6 +968,7 @@ const PRODUCTS = [
     price: "10,900원",
     note: "차량용 방향제 · 배송비 3,000원",
     url: "https://naver.me/5DZQKfcL",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -970,6 +979,7 @@ const PRODUCTS = [
     price: "21,900원",
     note: "한 자루 7,300원 · 리뷰 8,678",
     url: "https://naver.me/GtYCLDlV",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -980,6 +990,7 @@ const PRODUCTS = [
     price: "14,900원",
     note: "개당 373원 · 리뷰 3,207",
     url: "https://naver.me/xQJcmBkq",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -990,6 +1001,7 @@ const PRODUCTS = [
     price: "16,700원",
     note: "개당 835원 · 리뷰 4,804",
     url: "https://naver.me/FTdgV2Ue",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -1000,6 +1012,7 @@ const PRODUCTS = [
     price: "8,300원",
     note: "조기 임신 테스트 · 리뷰 11,920",
     url: "https://naver.me/5XcqPmgR",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -1010,6 +1023,7 @@ const PRODUCTS = [
     price: "29,900원~",
     note: "3통 83,700원 · 내돈내산 재구매",
     url: "https://naver.me/5NeIOito",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -1020,6 +1034,7 @@ const PRODUCTS = [
     price: "24,900원~",
     note: "3통 68,700원 · 브랜드스토어",
     url: "https://naver.me/51uVcHxF",
+    img: "",
     checked: "2026-12-13",
   },
   {
@@ -1030,6 +1045,7 @@ const PRODUCTS = [
     price: "851,740원",
     note: "28% 할인 · 상품평 602",
     url: "https://link.coupang.com/a/jsFJGZeMLI",
+    img: "",
     checked: "2026-12-14",
   },
   {
@@ -1040,6 +1056,7 @@ const PRODUCTS = [
     price: "9,900원",
     note: "1만 원 이하 마니또 선물",
     url: "https://gift-link.kakao.com/c/4lJdYhUN",
+    img: "img/73.jpg",
     checked: "2026-12-14",
   },
   {
@@ -1050,6 +1067,7 @@ const PRODUCTS = [
     price: "27,900원",
     note: "대왕딸기 · 연말 선물",
     url: "https://gift-link.kakao.com/c/5eaMspns",
+    img: "img/74.jpg",
     checked: "2026-12-14",
   },
   {
@@ -1060,6 +1078,7 @@ const PRODUCTS = [
     price: "49,900원",
     note: "12/25까지 크리스마스 카드 증정",
     url: "https://gift-link.kakao.com/c/qgjchEXY",
+    img: "img/75.jpg",
     checked: "2026-12-14",
   },
   {
@@ -1070,6 +1089,7 @@ const PRODUCTS = [
     price: "26,900원",
     note: "기차 오르골 무드등",
     url: "https://gift-link.kakao.com/c/rA0o74Ai",
+    img: "img/76.jpg",
     checked: "2026-12-14",
   },
   {
@@ -1080,6 +1100,7 @@ const PRODUCTS = [
     price: "15,900원",
     note: "11brix 이상",
     url: "https://gift-link.kakao.com/c/uCWAouDY",
+    img: "img/77.jpg",
     checked: "2026-12-14",
   },
   {
@@ -1090,6 +1111,7 @@ const PRODUCTS = [
     price: "463,270원",
     note: "펫드라이룸 5종 비교",
     url: "https://link.coupang.com/a/juP4bsMJeS",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1100,6 +1122,7 @@ const PRODUCTS = [
     price: "338,900원",
     note: "펫드라이룸 5종 비교",
     url: "https://link.coupang.com/a/juP53hJfps",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1110,6 +1133,7 @@ const PRODUCTS = [
     price: "455,040원",
     note: "비교글 미삽입 링크",
     url: "https://link.coupang.com/a/juP7zdMEEK",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1120,6 +1144,7 @@ const PRODUCTS = [
     price: "338,920원",
     note: "비교글 미삽입 링크",
     url: "https://link.coupang.com/a/juP8Sx81gO",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1130,6 +1155,7 @@ const PRODUCTS = [
     price: "689,000원",
     note: "펫드라이룸 5종 비교",
     url: "https://link.coupang.com/a/juQamCKbKK",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1140,6 +1166,7 @@ const PRODUCTS = [
     price: "139,000원",
     note: "480W · 물탱크 1,000ml",
     url: "https://link.coupang.com/a/jujBwky9Se",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1150,6 +1177,7 @@ const PRODUCTS = [
     price: "382,650원",
     note: "72W · 김치통 미포함",
     url: "https://link.coupang.com/a/jujCC6VgxU",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1160,6 +1188,7 @@ const PRODUCTS = [
     price: "189,000원",
     note: "셀프설치 169,000원 · 상품평 18,630",
     url: "https://link.coupang.com/a/jujyYdKmoC",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1170,6 +1199,7 @@ const PRODUCTS = [
     price: "479,000원",
     note: "평점 4.86 · 리뷰 2,411",
     url: "https://naver.me/FiPntFXH",
+    img: "",
     checked: "2026-12-15",
   },
   {
@@ -1180,6 +1210,7 @@ const PRODUCTS = [
     price: "349,690원",
     note: "6인용 · 1,090W · 2기압",
     url: "https://link.coupang.com/a/jvYhOjo7e8",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1190,6 +1221,7 @@ const PRODUCTS = [
     price: "767,600원",
     note: "3,400W · 타공 560×480",
     url: "https://link.coupang.com/a/jvYi1Q6cOy",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1200,6 +1232,7 @@ const PRODUCTS = [
     price: "69,255원",
     note: "쿠폰가 · 이불 판매순 5위",
     url: "https://ozip.me/Vkh0eSF?af",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1210,6 +1243,7 @@ const PRODUCTS = [
     price: "75,810원",
     note: "쿠폰가 · 이불 판매순 6위",
     url: "https://ozip.me/NoiyXl8?af",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1220,6 +1254,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "도쿄 호텔 검색 제휴 링크",
     url: "https://3ha.in/r/1098483",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1230,6 +1265,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "가평크루즈 승선권",
     url: "https://3ha.in/r/1098499",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1240,6 +1276,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "도쿄 가볼만한 곳",
     url: "https://3ha.in/r/1098501",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1250,6 +1287,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "도쿄 지하철 패스",
     url: "https://3ha.in/r/1098510",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1260,6 +1298,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "도쿄 호텔 (머큐어 히비야)",
     url: "https://3ha.in/r/1098514",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1270,6 +1309,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "도쿄 호텔 추천",
     url: "https://3ha.in/r/1098522",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1280,6 +1320,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "유심사 프로모션",
     url: "https://3ha.in/r/1098528",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1290,6 +1331,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "하코네 프리패스",
     url: "https://3ha.in/r/1098539",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1300,6 +1342,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "도쿄 디즈니랜드 입장권",
     url: "https://3ha.in/r/1098542",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1310,6 +1353,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "오사카 호텔 검색 제휴 링크",
     url: "https://3ha.in/r/1098548",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1320,6 +1364,7 @@ const PRODUCTS = [
     price: "시즌 변동",
     note: "오사카 주유패스",
     url: "https://3ha.in/r/1098553",
+    img: "",
     checked: "2026-12-16",
   },
   {
@@ -1330,6 +1375,7 @@ const PRODUCTS = [
     price: "6,450원",
     note: "로켓배송",
     url: "https://link.coupang.com/a/jysN5BtbUG",
+    img: "",
     checked: "2026-12-17",
   },
   {
@@ -1340,6 +1386,7 @@ const PRODUCTS = [
     price: "29,800원",
     note: "로켓배송 · 확장형",
     url: "https://link.coupang.com/a/jysPCjfsBg",
+    img: "",
     checked: "2026-12-17",
   },
   {
@@ -1350,6 +1397,7 @@ const PRODUCTS = [
     price: "19,900원",
     note: "선물하기 단독 에디션 · 쿠폰 18,910원",
     url: "https://gift-link.kakao.com/c/jjPu5ISp",
+    img: "img/104.jpg",
     checked: "2026-12-17",
   },
   {
@@ -1360,6 +1408,7 @@ const PRODUCTS = [
     price: "125,000원",
     note: "쿠폰가 112,500원 · 49% 할인",
     url: "https://ozip.me/FA3Zkz7?af",
+    img: "",
     checked: "2026-12-17",
   },
   {
@@ -1370,6 +1419,7 @@ const PRODUCTS = [
     price: "164,000원",
     note: "24% 할인 · 평점 4.9",
     url: "https://ozip.me/wjkZHjp?af",
+    img: "",
     checked: "2026-12-17",
   },
   {
@@ -1380,6 +1430,7 @@ const PRODUCTS = [
     price: "5,340원",
     note: "무료배송 · 리뷰 7.2만",
     url: "https://naver.me/F5siZND3",
+    img: "img/107.jpg",
     checked: "2026-12-19",
   },
   {
@@ -1390,6 +1441,7 @@ const PRODUCTS = [
     price: "개당 약 600원대",
     note: "무료배송",
     url: "https://naver.me/50BgkMcU",
+    img: "img/108.jpg",
     checked: "2026-12-19",
   },
   {
@@ -1400,6 +1452,7 @@ const PRODUCTS = [
     price: "89,800원",
     note: "190W · 워셔블",
     url: "https://link.coupang.com/a/jBIpOM43B6",
+    img: "img/109.jpg",
     checked: "2026-12-19",
   },
   {
@@ -1410,6 +1463,7 @@ const PRODUCTS = [
     price: "135,590원",
     note: "480W · 자연순환",
     url: "https://link.coupang.com/a/jBItYNjTJQ",
+    img: "",
     checked: "2026-12-19",
   }
 ];
@@ -1523,24 +1577,27 @@ function render(){
   $list.innerHTML = items.map(function(p){
     const pf = PLATFORMS[p.platform] || { label: p.platform, cls: 'coupang' };
     const checked = formatChecked(p.checked);
-    const numText = padNo(p.no);
+    const numText = String(p.no);
+    const img = String(p.img || '').trim();
+    const info =
+      '<span class="info">' +
+        '<span class="price">' + highlight(p.price, tokens) + '</span>' +
+        (p.spec ? '<span class="sep" aria-hidden="true">·</span><span class="spec">' + highlight(p.spec, tokens) + '</span>' : '') +
+        (p.note ? '<span class="sep" aria-hidden="true">·</span><span class="note">' + highlight(p.note, tokens) + '</span>' : '') +
+      '</span>';
     return (
-      '<a class="card' + (result.exact ? ' exact' : '') + '" href="' + escapeHTML(p.url) + '"' +
+      '<a class="row' + (img ? ' has-img' : '') + (result.exact ? ' exact' : '') + '" href="' + escapeHTML(p.url) + '"' +
       ' target="_blank" rel="sponsored nofollow noopener"' +
       ' aria-label="' + escapeHTML(numText + '번 ' + p.name + ' 상품 페이지 열기 (새 창)') + '">' +
-        '<span class="num" aria-hidden="true">' + escapeHTML(numText) + '</span>' +
-        '<span class="card-body">' +
-          '<span class="badges">' +
-            '<span class="badge ' + escapeHTML(pf.cls) + '">' + escapeHTML(pf.label) + '</span>' +
+        (img ? '<span class="thumb"><img src="' + escapeHTML(img) + '" alt="" width="68" height="68" loading="lazy" decoding="async"></span>' : '') +
+        '<span class="body">' +
+          '<span class="meta">' +
+            '<span class="no">#' + escapeHTML(numText) + '</span>' +
+            '<span class="pf">' + escapeHTML(pf.label) + '</span>' +
             (checked ? '<span class="checked">' + escapeHTML(checked) + '</span>' : '') +
           '</span>' +
           '<span class="name">' + highlight(p.name, tokens) + '</span>' +
-          (p.spec ? '<span class="spec">' + highlight(p.spec, tokens) + '</span>' : '') +
-          (p.note ? '<span class="note">' + highlight(p.note, tokens) + '</span>' : '') +
-          '<span class="price-row">' +
-            '<span class="price">' + highlight(p.price, tokens) + '</span>' +
-            '<span class="go">상품 보기 →</span>' +
-          '</span>' +
+          '<span class="foot">' + info + '<span class="go">보러가기</span></span>' +
         '</span>' +
       '</a>'
     );
@@ -1576,7 +1633,6 @@ function render(){
 
   $clear.hidden = !$q.value;
 }
-
 function readURL(){
   const params = new URLSearchParams(location.search);
   let q = params.get('q') || '';
