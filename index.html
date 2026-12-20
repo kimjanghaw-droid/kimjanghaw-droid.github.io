@@ -238,7 +238,7 @@ footer{margin-top:26px;border-top:1px solid #E7E9EC;padding:18px 0 calc(26px + e
 
    no       : 번호 (숫자, 1부터 차례대로)
    platform : 'coupang' | 'naver' | 'kakao' | 'ohou' | 'threeh'
-   name     : 상품명
+   name     : 짧은 품목명 (브랜드·제조사·모델코드 없이, 예: '탄소매트')
    spec     : 모델명·규격 (없으면 빈 문자열)
    price    : 확인한 가격 (문자열, 예: '24,900원')
    note     : 짧은 한 줄 메모
@@ -250,7 +250,7 @@ const PRODUCTS = [
   {
     no: 1,
     platform: "coupang",
-    name: "쿠첸 IH BLACK 3400 3구 인덕션",
+    name: "3구 인덕션",
     spec: "CIR-PB331TOB2",
     price: "259,470원",
     note: "빌트인 3구 인덕션 · 타공 560×480mm",
@@ -261,7 +261,7 @@ const PRODUCTS = [
   {
     no: 2,
     platform: "naver",
-    name: "따수미 시그니처 난방텐트 킹",
+    name: "난방텐트 킹",
     spec: "",
     price: "112,900원",
     note: "겨울 난방텐트 · 설치 10~20분, 결로 주의",
@@ -272,7 +272,7 @@ const PRODUCTS = [
   {
     no: 3,
     platform: "kakao",
-    name: "온브릭스 홀리데이 에디션 설향딸기 750g",
+    name: "설향딸기 750g",
     spec: "24~30과 · 특품",
     price: "24,900원",
     note: "크리스마스 선물용 제철 딸기",
@@ -283,7 +283,7 @@ const PRODUCTS = [
   {
     no: 4,
     platform: "coupang",
-    name: "생활살림 앞트임 다용도 수납 정리박스 좁은형 소, 화이트 2개",
+    name: "앞트임 정리박스 좁은형 2개",
     spec: "좁은형 소 · 2개",
     price: "5,210원",
     note: "싱크대·팬트리 정리박스",
@@ -294,7 +294,7 @@ const PRODUCTS = [
   {
     no: 5,
     platform: "coupang",
-    name: "제스프리 제주산 썬골드키위 600g 점보",
+    name: "썬골드키위 점보 600g",
     spec: "600g · 1개",
     price: "11,120원",
     note: "와우 10,000원 · 후숙·보관 팁",
@@ -305,7 +305,7 @@ const PRODUCTS = [
   {
     no: 6,
     platform: "coupang",
-    name: "바야 프리미엄 펫푸드 동결건조 노른자 트릿 90g",
+    name: "동결건조 노른자 트릿 90g",
     spec: "노른자 · 90g",
     price: "13,200원",
     note: "강아지 훈련·노즈워크 간식",
@@ -316,7 +316,7 @@ const PRODUCTS = [
   {
     no: 7,
     platform: "coupang",
-    name: "울트라웨이브 강아지 고양이 LED 야광 목걸이",
+    name: "강아지 LED 야광 목걸이",
     spec: "오로라 LED 목걸이",
     price: "20,990원",
     note: "정가 24,900원 · 야간 산책",
@@ -327,7 +327,7 @@ const PRODUCTS = [
   {
     no: 8,
     platform: "coupang",
-    name: "위니즈 강아지 우비 올인원 야광 반사 레인코트",
+    name: "강아지 야광 반사 우비",
     spec: "옐로우",
     price: "24,800원",
     note: "50% 할인 · 상품평 55",
@@ -338,7 +338,7 @@ const PRODUCTS = [
   {
     no: 9,
     platform: "coupang",
-    name: "로커스 강아지 우비",
+    name: "강아지 레인코트",
     spec: "파인애플옐로우",
     price: "11,820원",
     note: "46% 할인 · 리뷰 693",
@@ -349,7 +349,7 @@ const PRODUCTS = [
   {
     no: 10,
     platform: "naver",
-    name: "보솜 강아지배변패드 대형 80매",
+    name: "강아지 배변패드 대형 80매",
     spec: "바잇미 · 80매",
     price: "47,900원",
     note: "수수료 5% · 예상 수익 2,395원",
@@ -360,7 +360,7 @@ const PRODUCTS = [
   {
     no: 11,
     platform: "naver",
-    name: "쭈쭈야 강아지 우비 레인코트 M 판초",
+    name: "강아지 판초 우비",
     spec: "M · 판초",
     price: "10,500원",
     note: "평점 4.81 · 리뷰 5,319",
@@ -371,7 +371,7 @@ const PRODUCTS = [
   {
     no: 12,
     platform: "coupang",
-    name: "도그월드 크리스마스 안감기모 니트 조끼",
+    name: "강아지 크리스마스 니트 조끼",
     spec: "",
     price: "7,420원",
     note: "강아지 크리스마스 옷 · 무료배송",
@@ -382,7 +382,7 @@ const PRODUCTS = [
   {
     no: 13,
     platform: "coupang",
-    name: "바사바사 강아지 발열 패딩 조끼",
+    name: "강아지 발열 패딩 조끼",
     spec: "실버",
     price: "18,900원",
     note: "정가 38,900원 · 상품평 315",
@@ -393,7 +393,7 @@ const PRODUCTS = [
   {
     no: 14,
     platform: "coupang",
-    name: "한일온열기 극세사 벨보아 인조퍼 1인용 전기방석 MTS-100",
+    name: "극세사 전기방석",
     spec: "45×45cm · 1인용",
     price: "27,900원",
     note: "와우 25,110원 · 220V 전용",
@@ -404,7 +404,7 @@ const PRODUCTS = [
   {
     no: 15,
     platform: "coupang",
-    name: "투데이리빙 1+1 강아지 겨울 털신발",
+    name: "강아지 겨울 털신발 1+1",
     spec: "1+1",
     price: "15,800원",
     note: "상품평 350 · 무료배송",
@@ -415,7 +415,7 @@ const PRODUCTS = [
   {
     no: 16,
     platform: "coupang",
-    name: "디어제이 크리스마스 강아지 장난감 3개 세트",
+    name: "강아지 크리스마스 장난감 3개",
     spec: "3개 세트",
     price: "9,800원",
     note: "연말 강아지 장난감",
@@ -426,7 +426,7 @@ const PRODUCTS = [
   {
     no: 17,
     platform: "coupang",
-    name: "한일의료기 탄소열선 전기요 대",
+    name: "탄소열선 전기요 대",
     spec: "대",
     price: "26,900원",
     note: "한일의료기 탄소열선 전기요",
@@ -437,7 +437,7 @@ const PRODUCTS = [
   {
     no: 18,
     platform: "coupang",
-    name: "탐사 강아지 당근밭 노즈워크 장난감 담요 매트",
+    name: "강아지 노즈워크 매트",
     spec: "주황색",
     price: "13,410원",
     note: "40% 할인 · 노즈워크 담요",
@@ -448,7 +448,7 @@ const PRODUCTS = [
   {
     no: 19,
     platform: "coupang",
-    name: "바이랩 수딩 풋 에센스 강아지 발바닥 보습제 20ml",
+    name: "강아지 발바닥 보습제",
     spec: "20ml · 1세트",
     price: "15,900원",
     note: "발바닥 보습제 · 배송비 3,500원",
@@ -459,7 +459,7 @@ const PRODUCTS = [
   {
     no: 20,
     platform: "coupang",
-    name: "펫본 크리스마스 판초 산타",
+    name: "강아지 산타 판초",
     spec: "레드",
     price: "12,530원",
     note: "30% 할인 · 크리스마스 망토",
@@ -470,7 +470,7 @@ const PRODUCTS = [
   {
     no: 21,
     platform: "coupang",
-    name: "바이랩 수분 풋 케어 240g",
+    name: "강아지 발 세정제 240g",
     spec: "240g",
     price: "15,900원",
     note: "산책 후 발 세정제 · 묶음배송",
@@ -481,7 +481,7 @@ const PRODUCTS = [
   {
     no: 22,
     platform: "coupang",
-    name: "포포몽 산책 후엔 발티슈 80개입 2개",
+    name: "강아지 발티슈 80개입 2개",
     spec: "80개입 · 2개",
     price: "5,000원",
     note: "산책 후 발 닦는 티슈",
@@ -492,7 +492,7 @@ const PRODUCTS = [
   {
     no: 23,
     platform: "coupang",
-    name: "탐사 차량용 성에방지 커버 블랙박스형 + 보관 가방",
+    name: "차량용 성에방지 커버",
     spec: "147×118cm",
     price: "7,590원",
     note: "상품평 1,900 · 무료배송",
@@ -503,7 +503,7 @@ const PRODUCTS = [
   {
     no: 24,
     platform: "coupang",
-    name: "보본 포트형 가열식 가습기 1.7L",
+    name: "가열식 가습기 1.7L",
     spec: "VB-HM1700 · 베이지",
     price: "49,420원",
     note: "45% 할인 · 상품평 324",
@@ -514,7 +514,7 @@ const PRODUCTS = [
   {
     no: 25,
     platform: "coupang",
-    name: "부케가르니 핸드크림 화이트머스크 50ml × 4개",
+    name: "핸드크림 50ml 4개",
     spec: "50ml · 4개",
     price: "9,900원",
     note: "69% 할인 · 상품평 3,394",
@@ -525,7 +525,7 @@ const PRODUCTS = [
   {
     no: 26,
     platform: "coupang",
-    name: "바이맘 SLEEP8 난방텐트 바닥형 + 더스트백 세트",
+    name: "난방텐트 패밀리 바닥형",
     spec: "패밀리라지 · 바닥형",
     price: "241,530원",
     note: "상품평 12 · 무료배송",
@@ -536,7 +536,7 @@ const PRODUCTS = [
   {
     no: 27,
     platform: "coupang",
-    name: "바이맘 SLEEP8 난방텐트 기본형 + 더스트백 세트",
+    name: "난방텐트 패밀리 기본형",
     spec: "패밀리라지 · 기본형",
     price: "173,630원",
     note: "상품평 40 · 무료배송",
@@ -547,7 +547,7 @@ const PRODUCTS = [
   {
     no: 28,
     platform: "coupang",
-    name: "견체공학 강아지 눈 보호 고글 견글라스",
+    name: "강아지 눈보호 고글",
     spec: "펜지화이트+펜지블루 S",
     price: "139,000원",
     note: "내돈내산 실사용 · 상품평 59",
@@ -558,7 +558,7 @@ const PRODUCTS = [
   {
     no: 29,
     platform: "coupang",
-    name: "이플린 미니트리 풀세트+크리스마스 선물상자 35cm",
+    name: "미니트리 풀세트 35cm",
     spec: "그린 · 35cm",
     price: "18,800원",
     note: "와우쿠폰 적용 · 상품평 3,889",
@@ -569,7 +569,7 @@ const PRODUCTS = [
   {
     no: 30,
     platform: "coupang",
-    name: "듀플렉스 접이식 워머박스 파티션히터 DP-PH70X",
+    name: "접이식 파티션 히터",
     spec: "165W · 접이식 3면",
     price: "45,000원",
     note: "정가 146,000원 · 3시간 타이머",
@@ -580,7 +580,7 @@ const PRODUCTS = [
   {
     no: 31,
     platform: "coupang",
-    name: "일본 스타벅스 2WAY 컵",
+    name: "2WAY 스테인리스 컵",
     spec: "",
     price: "39,700원",
     note: "무료배송 · 일본 매장 한정",
@@ -591,7 +591,7 @@ const PRODUCTS = [
   {
     no: 32,
     platform: "coupang",
-    name: "브리즈번 백 이스트우드 블루",
+    name: "강아지 이동가방 블루",
     spec: "강아지 이동가방",
     price: "201,300원",
     note: "리셀 상품 · 리뷰 0",
@@ -602,7 +602,7 @@ const PRODUCTS = [
   {
     no: 33,
     platform: "coupang",
-    name: "도그팜 강아지 슬링백 아이보리 L",
+    name: "강아지 슬링백 아이보리",
     spec: "L · 아이보리",
     price: "28,260원",
     note: "25% 할인 · 평점 4.5",
@@ -613,7 +613,7 @@ const PRODUCTS = [
   {
     no: 34,
     platform: "coupang",
-    name: "브리즈번 백 플라밍고 핑크",
+    name: "강아지 이동가방 핑크",
     spec: "미디움",
     price: "158,700원",
     note: "리셀 상품 · 리뷰 0",
@@ -624,7 +624,7 @@ const PRODUCTS = [
   {
     no: 35,
     platform: "coupang",
-    name: "김소형 원장 온궁차 티백 3g×28",
+    name: "온궁차 티백 28포",
     spec: "3g × 28포",
     price: "35,000원",
     note: "무료배송 · 상품평 185",
@@ -635,7 +635,7 @@ const PRODUCTS = [
   {
     no: 36,
     platform: "naver",
-    name: "힘가네 정읍 쌍화차 진액 진한맛 100ml×10",
+    name: "쌍화차 진액 100ml×10",
     spec: "100ml × 10",
     price: "28,800원",
     note: "쿠폰가 23,920원 · 무료배송",
@@ -646,7 +646,7 @@ const PRODUCTS = [
   {
     no: 37,
     platform: "naver",
-    name: "참유원 기운나 정읍 쌍화차 100ml×10",
+    name: "쌍화차 100ml×10",
     spec: "100ml × 10",
     price: "22,500원",
     note: "무료배송",
@@ -657,7 +657,7 @@ const PRODUCTS = [
   {
     no: 38,
     platform: "naver",
-    name: "베베데코 크리스마스 미니트리 트윙클 메리골드 45cm",
+    name: "미니트리 트윙클 45cm",
     spec: "45cm",
     price: "25,900원",
     note: "수수료 18% · 예상 수익 4,662원",
@@ -668,7 +668,7 @@ const PRODUCTS = [
   {
     no: 39,
     platform: "naver",
-    name: "BAGGU GO 여행용 화장품 파우치 3개 세트",
+    name: "여행용 파우치 3개 세트",
     spec: "3개 세트",
     price: "58,000원",
     note: "미사용 대체 상품 · 수수료 12%",
@@ -679,7 +679,7 @@ const PRODUCTS = [
   {
     no: 40,
     platform: "naver",
-    name: "듀플렉스 무드등 초음파 통세척 가습기 3.5L DP-G50UH",
+    name: "무드등 가습기 3.5L",
     spec: "3.5L · DP-G50UH",
     price: "23,800원",
     note: "수수료 16% · 리뷰 22,612",
@@ -690,7 +690,7 @@ const PRODUCTS = [
   {
     no: 41,
     platform: "naver",
-    name: "오아 듀얼미스트 휴대용 무선 미니 가습기 0.5L",
+    name: "휴대용 미니 가습기 0.5L",
     spec: "0.5L",
     price: "29,800원",
     note: "수수료 12% · 리뷰 49,795",
@@ -701,7 +701,7 @@ const PRODUCTS = [
   {
     no: 42,
     platform: "naver",
-    name: "블랙모어스 알티지 오메가3 RTG 피쉬오일 미니 80캡슐 3개",
+    name: "오메가3 미니 80캡슐 3개",
     spec: "80캡슐 × 3개",
     price: "42,900원",
     note: "멤버십쿠폰가 37,030원 · 수수료 18%",
@@ -712,7 +712,7 @@ const PRODUCTS = [
   {
     no: 43,
     platform: "naver",
-    name: "모두봄 올데이 헤어틴트 새지커버스틱",
+    name: "헤어틴트 커버스틱",
     spec: "",
     price: "16,900원",
     note: "수수료 18% · 평점 4.55",
@@ -723,7 +723,7 @@ const PRODUCTS = [
   {
     no: 44,
     platform: "naver",
-    name: "산네스간 피어 긴트 노르웨이 울 100% 쁘띠니트 원작실",
+    name: "노르웨이 울 뜨개실",
     spec: "1볼 · 50g",
     price: "11,000원",
     note: "수수료 8% · 배송비 3,000원",
@@ -734,7 +734,7 @@ const PRODUCTS = [
   {
     no: 45,
     platform: "naver",
-    name: "[쁘띠니트 원작실 패키지] 올가 스웨터 (피어긴트)",
+    name: "스웨터 뜨개 키트",
     spec: "패키지",
     price: "110,700원",
     note: "정가 123,000원 · 수수료 5%",
@@ -745,7 +745,7 @@ const PRODUCTS = [
   {
     no: 46,
     platform: "coupang",
-    name: "아임펫벳 강아지 미끄럼방지 발바닥패드",
+    name: "강아지 미끄럼방지 패드",
     spec: "블랙 · 1세트",
     price: "7,490원",
     note: "비교 후보 · 평점 3.5",
@@ -756,7 +756,7 @@ const PRODUCTS = [
   {
     no: 47,
     platform: "coupang",
-    name: "댕풋케어패치 4p 4세트 S 블랙 16매",
+    name: "강아지 발바닥 패치 16매",
     spec: "S · 블랙 · 16매",
     price: "12,900원",
     note: "장당 806원 · 상품평 76",
@@ -767,7 +767,7 @@ const PRODUCTS = [
   {
     no: 48,
     platform: "coupang",
-    name: "모아니샵 강아지 발바닥 스티커 500p",
+    name: "강아지 발바닥 스티커 500p",
     spec: "블랙 · 500p",
     price: "1,800원",
     note: "데코용 스티커 · 패치 아님",
@@ -778,7 +778,7 @@ const PRODUCTS = [
   {
     no: 49,
     platform: "coupang",
-    name: "[5+1세트] 댕풋케어 강아지 발바닥 미끄럼방지 패치 24매",
+    name: "강아지 논슬립 패치 24매",
     spec: "S~XXXL · 24매",
     price: "18,800원",
     note: "장당 783원 · 상품평 119",
@@ -789,7 +789,7 @@ const PRODUCTS = [
   {
     no: 50,
     platform: "coupang",
-    name: "댕풋 패치 강아지 논슬립 발바닥패치 4p 4세트",
+    name: "강아지 논슬립 패치 16매",
     spec: "16매",
     price: "12,900원",
     note: "상품평 10~40",
@@ -800,7 +800,7 @@ const PRODUCTS = [
   {
     no: 51,
     platform: "coupang",
-    name: "니트카페 니트프로 진저 케이블 120cm",
+    name: "대바늘 케이블 120cm",
     spec: "120cm",
     price: "8,990원",
     note: "손뜨개 DIY · 평점 4.5",
@@ -811,7 +811,7 @@ const PRODUCTS = [
   {
     no: 52,
     platform: "coupang",
-    name: "한일의료기 탄소열선 고급 전기요 HL-D205(25)",
+    name: "탄소열선 전기요 M",
     spec: "북극곰 · M(100×180)",
     price: "27,900원",
     note: "상품평 79,916 · 150W",
@@ -822,7 +822,7 @@ const PRODUCTS = [
   {
     no: 53,
     platform: "coupang",
-    name: "ecosense 황토 누름이 김치통 20L",
+    name: "황토 김치통 20L",
     spec: "직사각 · 20L",
     price: "24,160원",
     note: "누름판 포함 · 상품평 895",
@@ -833,7 +833,7 @@ const PRODUCTS = [
   {
     no: 54,
     platform: "coupang",
-    name: "알로코리아 휴대용 충전식 손난로 보조배터리 알밤 WM503",
+    name: "충전식 손난로 보조배터리",
     spec: "WM503 · 베이지",
     price: "25,010원",
     note: "5,000mAh · 정가 86,330원",
@@ -844,7 +844,7 @@ const PRODUCTS = [
   {
     no: 55,
     platform: "coupang",
-    name: "베베데코 크리스마스 트윙클 미니트리 풀세트",
+    name: "미니트리 풀세트 45cm",
     spec: "버건디 · 45cm",
     price: "20,690원",
     note: "LED 150구 · 리모컨 포함",
@@ -855,7 +855,7 @@ const PRODUCTS = [
   {
     no: 56,
     platform: "coupang",
-    name: "쏘핫 붙이는 핫팩 일반 40g 100개",
+    name: "붙이는 핫팩 40g 100개",
     spec: "40g · 100개",
     price: "16,670원",
     note: "개당 167원 · 상품평 11,459",
@@ -866,7 +866,7 @@ const PRODUCTS = [
   {
     no: 57,
     platform: "coupang",
-    name: "조아푸드 굳지 않는 흰 모찌 반죽 시트 500g",
+    name: "모찌 반죽 시트 500g",
     spec: "500g · 10장",
     price: "9,900원",
     note: "장당 990원 · 5kg은 장당 650원",
@@ -877,7 +877,7 @@ const PRODUCTS = [
   {
     no: 58,
     platform: "coupang",
-    name: "조지루시 가열식 가습기 4L EE-DVH35K",
+    name: "가열식 가습기 4L",
     spec: "4L · 화이트",
     price: "280,790원",
     note: "상품평 652 · 한 달 1,000명+",
@@ -888,7 +888,7 @@ const PRODUCTS = [
   {
     no: 59,
     platform: "coupang",
-    name: "메디플라워 보니타 가든 핸드크림 6종세트",
+    name: "핸드크림 6종 세트",
     spec: "6종 · 450ml",
     price: "11,900원",
     note: "상품평 10,005 · 2세트 18,900원",
@@ -899,7 +899,7 @@ const PRODUCTS = [
   {
     no: 60,
     platform: "naver",
-    name: "삼성 비스포크 AI콤보 WD80H25BHB",
+    name: "세탁건조 일체형",
     spec: "WD80H25BHB",
     price: "3,239,000원",
     note: "세탁건조 일체형 · 수수료 7%",
@@ -910,7 +910,7 @@ const PRODUCTS = [
   {
     no: 61,
     platform: "coupang",
-    name: "LG전자 코드제로 R5 로봇청소기 R585WKA",
+    name: "로봇청소기",
     spec: "R585WKA1 · 카밍베이지",
     price: "488,850원",
     note: "자동 먼지비움 · 상품평 1,641",
@@ -921,7 +921,7 @@ const PRODUCTS = [
   {
     no: 62,
     platform: "coupang",
-    name: "LG전자 퓨리케어 360° Hit 공기청정기 62㎡ AS186HWWA",
+    name: "공기청정기 62㎡",
     spec: "AS186HWWA · 화이트",
     price: "343,290원",
     note: "㎡당 5,537원 · 7종 비교",
@@ -932,7 +932,7 @@ const PRODUCTS = [
   {
     no: 63,
     platform: "coupang",
-    name: "닥터바이 조인트 11.0 강아지 관절 영양제 3세트",
+    name: "강아지 관절 영양제 3통",
     spec: "3통",
     price: "83,700원",
     note: "내돈내산 재구매 · 1통 29,900원",
@@ -943,7 +943,7 @@ const PRODUCTS = [
   {
     no: 64,
     platform: "naver",
-    name: "브라운 체온계 IRT6030",
+    name: "체온계",
     spec: "IRT6030",
     price: "79,000원",
     note: "배송비 3,000원 · 리뷰 20,102",
@@ -954,7 +954,7 @@ const PRODUCTS = [
   {
     no: 65,
     platform: "naver",
-    name: "더클래스 퍼퓸 사쉐 피치바흐 20g 1+1",
+    name: "차량용 방향제 1+1",
     spec: "20g · 1+1",
     price: "10,900원",
     note: "차량용 방향제 · 배송비 3,000원",
@@ -965,7 +965,7 @@ const PRODUCTS = [
   {
     no: 66,
     platform: "naver",
-    name: "글라스락 베이비 이유식 칼 3종 세트",
+    name: "이유식 칼 3종 세트",
     spec: "3종",
     price: "21,900원",
     note: "한 자루 7,300원 · 리뷰 8,678",
@@ -976,7 +976,7 @@ const PRODUCTS = [
   {
     no: 67,
     platform: "naver",
-    name: "에너자이저 에버레디 AA20+AAA20 40입",
+    name: "건전지 AA·AAA 40입",
     spec: "40입",
     price: "14,900원",
     note: "개당 373원 · 리뷰 3,207",
@@ -987,7 +987,7 @@ const PRODUCTS = [
   {
     no: 68,
     platform: "naver",
-    name: "에너자이저 맥스플러스 AA10+AAA10 20입",
+    name: "건전지 AA·AAA 20입",
     spec: "20입",
     price: "16,700원",
     note: "개당 835원 · 리뷰 4,804",
@@ -998,7 +998,7 @@ const PRODUCTS = [
   {
     no: 69,
     platform: "naver",
-    name: "슈얼리 얼리체크 프라임 임신 테스트기 3회분",
+    name: "임신 테스트기 3회분",
     spec: "3회분",
     price: "8,300원",
     note: "조기 임신 테스트 · 리뷰 11,920",
@@ -1009,7 +1009,7 @@ const PRODUCTS = [
   {
     no: 70,
     platform: "naver",
-    name: "닥터바이 조인트 70정",
+    name: "강아지 관절 영양제 70정",
     spec: "70정",
     price: "29,900원~",
     note: "3통 83,700원 · 내돈내산 재구매",
@@ -1020,7 +1020,7 @@ const PRODUCTS = [
   {
     no: 71,
     platform: "naver",
-    name: "닥터바이 하트업 70개입",
+    name: "강아지 심장 영양제 70정",
     spec: "70개입",
     price: "24,900원~",
     note: "3통 68,700원 · 브랜드스토어",
@@ -1031,7 +1031,7 @@ const PRODUCTS = [
   {
     no: 72,
     platform: "coupang",
-    name: "LG전자 트롬 히트펌프 건조기 10kg RH10WTA",
+    name: "히트펌프 건조기 10kg",
     spec: "RH10WTA · 10kg",
     price: "851,740원",
     note: "28% 할인 · 상품평 602",
@@ -1042,7 +1042,7 @@ const PRODUCTS = [
   {
     no: 73,
     platform: "kakao",
-    name: "[단독] 반려돌 키우기 (+마카, 파우치 증정)",
+    name: "반려돌 키우기",
     spec: "단독 구성",
     price: "9,900원",
     note: "1만 원 이하 마니또 선물",
@@ -1053,7 +1053,7 @@ const PRODUCTS = [
   {
     no: 74,
     platform: "kakao",
-    name: "가든클래식스 킹스베리 대왕딸기 800g 이상",
+    name: "대왕딸기 800g",
     spec: "특품 · 14~24입",
     price: "27,900원",
     note: "대왕딸기 · 연말 선물",
@@ -1064,7 +1064,7 @@ const PRODUCTS = [
   {
     no: 75,
     platform: "kakao",
-    name: "한우맘 1++등급 한우 구이 3종 400g",
+    name: "1++ 한우 구이 400g",
     spec: "400g",
     price: "49,900원",
     note: "12/25까지 크리스마스 카드 증정",
@@ -1075,7 +1075,7 @@ const PRODUCTS = [
   {
     no: 76,
     platform: "kakao",
-    name: "나비다드 크리스마스 캐롤 8곡 기차 오르골 무드등",
+    name: "기차 오르골 무드등",
     spec: "캐롤 8곡",
     price: "26,900원",
     note: "기차 오르골 무드등",
@@ -1086,7 +1086,7 @@ const PRODUCTS = [
   {
     no: 77,
     platform: "kakao",
-    name: "수플린 고당도 제주직송 타이벡 감귤 2.5kg",
+    name: "제주 감귤 2.5kg",
     spec: "로얄과 · 2.5kg",
     price: "15,900원",
     note: "11brix 이상",
@@ -1097,7 +1097,7 @@ const PRODUCTS = [
   {
     no: 78,
     platform: "coupang",
-    name: "쿠쿠 넬로 펫드라이룸 ND-A0610FG",
+    name: "펫드라이룸 8kg 이하",
     spec: "ND-A0610FG",
     price: "463,270원",
     note: "펫드라이룸 5종 비교",
@@ -1108,7 +1108,7 @@ const PRODUCTS = [
   {
     no: 79,
     platform: "coupang",
-    name: "디클펫 러브에어 프로 DP-DCH4",
+    name: "펫드라이룸 듀얼팬",
     spec: "DP-DCH4",
     price: "338,900원",
     note: "펫드라이룸 5종 비교",
@@ -1119,7 +1119,7 @@ const PRODUCTS = [
   {
     no: 80,
     platform: "coupang",
-    name: "페페 펫드라이룸 DR-100PRO",
+    name: "펫드라이룸 소형견용 11kg",
     spec: "DR-100PRO",
     price: "455,040원",
     note: "비교글 미삽입 링크",
@@ -1130,7 +1130,7 @@ const PRODUCTS = [
   {
     no: 81,
     platform: "coupang",
-    name: "캐치웰 PD281",
+    name: "펫드라이룸 개방형",
     spec: "PD281",
     price: "338,920원",
     note: "비교글 미삽입 링크",
@@ -1141,7 +1141,7 @@ const PRODUCTS = [
   {
     no: 82,
     platform: "coupang",
-    name: "펫말리 M10",
+    name: "펫드라이룸 중형견용",
     spec: "M10",
     price: "689,000원",
     note: "펫드라이룸 5종 비교",
@@ -1152,7 +1152,7 @@ const PRODUCTS = [
   {
     no: 83,
     platform: "coupang",
-    name: "일월 숲속애 온수매트 더블 G-16D",
+    name: "온수매트 더블",
     spec: "150×200cm · G-16D",
     price: "139,000원",
     note: "480W · 물탱크 1,000ml",
@@ -1163,7 +1163,7 @@ const PRODUCTS = [
   {
     no: 84,
     platform: "coupang",
-    name: "쿠쿠 미식 컬렉션 고메큐브 미니 김치냉장고 41L",
+    name: "미니 김치냉장고 41L",
     spec: "CKR-CNLL520NW · 41L",
     price: "382,650원",
     note: "72W · 김치통 미포함",
@@ -1174,7 +1174,7 @@ const PRODUCTS = [
   {
     no: 85,
     platform: "coupang",
-    name: "블루밍 안심세척 방수비데 IPX500A PLUS 방문설치",
+    name: "방수 비데 방문설치",
     spec: "방문설치 · 중형",
     price: "189,000원",
     note: "셀프설치 169,000원 · 상품평 18,630",
@@ -1185,7 +1185,7 @@ const PRODUCTS = [
   {
     no: 86,
     platform: "naver",
-    name: "페페 펫드라이룸 DR-100PRO",
+    name: "펫드라이룸 소형견용 11kg",
     spec: "소형견용 11kg",
     price: "479,000원",
     note: "평점 4.86 · 리뷰 2,411",
@@ -1196,7 +1196,7 @@ const PRODUCTS = [
   {
     no: 87,
     platform: "coupang",
-    name: "쿠쿠 트윈프레셔 마스터셰프 IH 전기압력밥솥 6인용",
+    name: "전기압력밥솥 6인용",
     spec: "CRP-LHTR0610FGWM",
     price: "349,690원",
     note: "6인용 · 1,090W · 2기압",
@@ -1207,7 +1207,7 @@ const PRODUCTS = [
   {
     no: 88,
     platform: "coupang",
-    name: "LG전자 디오스 인덕션 3구 방문설치 BEI3QEBLOE",
+    name: "3구 인덕션 방문설치",
     spec: "BEI3QEBLOE · 빌트인",
     price: "767,600원",
     note: "3,400W · 타공 560×480",
@@ -1218,7 +1218,7 @@ const PRODUCTS = [
   {
     no: 89,
     platform: "ohou",
-    name: "베이직톤 노스베어 10mm 장모 극세사 차렵이불",
+    name: "장모 극세사 차렵이불",
     spec: "SS·Q·K · 14컬러",
     price: "69,255원",
     note: "쿠폰가 · 이불 판매순 5위",
@@ -1229,7 +1229,7 @@ const PRODUCTS = [
   {
     no: 90,
     platform: "ohou",
-    name: "베이직톤 고밀도 60수 클린코튼 겨울 호텔 차렵이불세트",
+    name: "60수 코튼 차렵이불세트",
     spec: "SS~LK",
     price: "75,810원",
     note: "쿠폰가 · 이불 판매순 6위",
@@ -1240,7 +1240,7 @@ const PRODUCTS = [
   {
     no: 91,
     platform: "threeh",
-    name: "아고다 도쿄 호텔 검색",
+    name: "도쿄 호텔 검색",
     spec: "아고다",
     price: "시즌 변동",
     note: "도쿄 호텔 검색 제휴 링크",
@@ -1251,7 +1251,7 @@ const PRODUCTS = [
   {
     no: 92,
     platform: "threeh",
-    name: "여기어때 가평크루즈 힐링패키지 당일 승선권",
+    name: "가평크루즈 승선권",
     spec: "여기어때 · 경기",
     price: "시즌 변동",
     note: "가평크루즈 승선권",
@@ -1262,7 +1262,7 @@ const PRODUCTS = [
   {
     no: 93,
     platform: "threeh",
-    name: "클룩 도쿄에서 꼭 가봐야 할 곳",
+    name: "도쿄 가볼 만한 곳",
     spec: "클룩",
     price: "시즌 변동",
     note: "도쿄 가볼만한 곳",
@@ -1273,7 +1273,7 @@ const PRODUCTS = [
   {
     no: 94,
     platform: "threeh",
-    name: "케이케이데이 도쿄 지하철 패스",
+    name: "도쿄 지하철 패스",
     spec: "KKday · 1~3일권",
     price: "시즌 변동",
     note: "도쿄 지하철 패스",
@@ -1284,7 +1284,7 @@ const PRODUCTS = [
   {
     no: 95,
     platform: "threeh",
-    name: "마이리얼트립 [도쿄 호텔] 머큐어 도쿄 히비야",
+    name: "도쿄 히비야 호텔",
     spec: "마이리얼트립",
     price: "시즌 변동",
     note: "도쿄 호텔 (머큐어 히비야)",
@@ -1295,7 +1295,7 @@ const PRODUCTS = [
   {
     no: 96,
     platform: "threeh",
-    name: "트립닷컴 도쿄 호텔 추천",
+    name: "도쿄 호텔 추천",
     spec: "트립닷컴",
     price: "시즌 변동",
     note: "도쿄 호텔 추천",
@@ -1306,7 +1306,7 @@ const PRODUCTS = [
   {
     no: 97,
     platform: "threeh",
-    name: "유심사 프로모션",
+    name: "여행 유심",
     spec: "유심사",
     price: "시즌 변동",
     note: "유심사 프로모션",
@@ -1317,7 +1317,7 @@ const PRODUCTS = [
   {
     no: 98,
     platform: "threeh",
-    name: "클룩 하코네 프리패스",
+    name: "하코네 프리패스",
     spec: "클룩 · 2일/3일 패스",
     price: "시즌 변동",
     note: "하코네 프리패스",
@@ -1328,7 +1328,7 @@ const PRODUCTS = [
   {
     no: 99,
     platform: "threeh",
-    name: "클룩 도쿄 디즈니랜드 티켓",
+    name: "도쿄 디즈니랜드 티켓",
     spec: "클룩",
     price: "시즌 변동",
     note: "도쿄 디즈니랜드 입장권",
@@ -1339,7 +1339,7 @@ const PRODUCTS = [
   {
     no: 100,
     platform: "threeh",
-    name: "아고다 오사카 호텔",
+    name: "오사카 호텔",
     spec: "아고다",
     price: "시즌 변동",
     note: "오사카 호텔 검색 제휴 링크",
@@ -1350,7 +1350,7 @@ const PRODUCTS = [
   {
     no: 101,
     platform: "threeh",
-    name: "클룩 오사카 주유패스 / 오사카 E-패스",
+    name: "오사카 주유패스",
     spec: "클룩",
     price: "시즌 변동",
     note: "오사카 주유패스",
@@ -1361,7 +1361,7 @@ const PRODUCTS = [
   {
     no: 102,
     platform: "coupang",
-    name: "제주삼다수 그린 무라벨 2L 6개",
+    name: "무라벨 생수 2L 6개",
     spec: "2L × 6개",
     price: "6,450원",
     note: "로켓배송",
@@ -1372,7 +1372,7 @@ const PRODUCTS = [
   {
     no: 103,
     platform: "coupang",
-    name: "스위스톤 대용량 노트북 백팩 확장형 ST4D18",
+    name: "확장형 노트북 백팩",
     spec: "ST4D18",
     price: "29,800원",
     note: "로켓배송 · 확장형",
@@ -1383,7 +1383,7 @@ const PRODUCTS = [
   {
     no: 104,
     platform: "kakao",
-    name: "뉴트리포유 듀얼+ 이뮨 종합 멀티비타민&미네랄 7입+2입",
+    name: "종합 멀티비타민 7입+2입",
     spec: "7입+2입",
     price: "19,900원",
     note: "선물하기 단독 에디션 · 쿠폰 18,910원",
@@ -1394,7 +1394,7 @@ const PRODUCTS = [
   {
     no: 105,
     platform: "ohou",
-    name: "다룸 퓨어 가열식 가습기 3L",
+    name: "가열식 가습기 3L",
     spec: "3L · 약 500W",
     price: "125,000원",
     note: "쿠폰가 112,500원 · 49% 할인",
@@ -1405,7 +1405,7 @@ const PRODUCTS = [
   {
     no: 106,
     platform: "ohou",
-    name: "에어메이드 아쿠아마린 9L 복합식 가습기 AMH-9902UV",
+    name: "복합식 가습기 9L",
     spec: "9L · AMH-9902UV",
     price: "164,000원",
     note: "24% 할인 · 평점 4.9",
@@ -1416,7 +1416,7 @@ const PRODUCTS = [
   {
     no: 107,
     platform: "naver",
-    name: "도레이씨 극세사 안경닦이 + 타이크로 증정",
+    name: "극세사 안경닦이",
     spec: "",
     price: "5,340원",
     note: "무료배송 · 리뷰 7.2만",
@@ -1427,7 +1427,7 @@ const PRODUCTS = [
   {
     no: 108,
     platform: "naver",
-    name: "헤트라스 프리미엄 이중미세모 칫솔 21개입",
+    name: "이중미세모 칫솔 21개입",
     spec: "21개입",
     price: "개당 약 600원대",
     note: "무료배송",
@@ -1438,7 +1438,7 @@ const PRODUCTS = [
   {
     no: 109,
     platform: "coupang",
-    name: "한일의료기 헤리티지 탄소매트 HI-601",
+    name: "탄소매트",
     spec: "더블 · HI-601",
     price: "89,800원",
     note: "190W · 워셔블",
@@ -1449,7 +1449,7 @@ const PRODUCTS = [
   {
     no: 110,
     platform: "coupang",
-    name: "일월 숲속애 온수매트 G-16D",
+    name: "온수매트",
     spec: "더블 · G-16D",
     price: "135,590원",
     note: "480W · 자연순환",
